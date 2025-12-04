@@ -2,7 +2,6 @@
 
 import { ReactNode, useState } from "react";
 import FileUploader from "./Dropzone";
-import InfoCard from "./charts/InfoCard";
 import HeaderCard from "./charts/HeaderCard";
 import parseStats from "@/lib/parseStats";
 import { STATS_REGISTRY } from "./StatsRegisty";
@@ -39,6 +38,29 @@ const ClientApp = ({ header }: { header: ReactNode }) => {
         setFileContents={setFileContents}
       />
       {STATS_REGISTRY.map((stat) => stat.render(data, stat.id))}
+      <p className="col-span-3">
+        DEBUG INFO: <br />
+        SpecialMSG:
+        <pre className="bg-muted text-muted-foreground mb-2 font-mono wrap-break-word whitespace-pre-wrap">
+          <br />
+          {JSON.stringify(
+            messages.filter((msg) => msg.type !== "text"),
+            null,
+            2,
+          )}
+        </pre>
+        Systems:
+        <pre className="bg-muted text-muted-foreground mb-2 font-mono wrap-break-word whitespace-pre-wrap">
+          {JSON.stringify(
+            data.messages.filter((msg) => !msg.author),
+            null,
+            2,
+          )}
+        </pre>
+        <pre className="bg-muted text-muted-foreground font-mono wrap-break-word whitespace-pre-wrap">
+          {fileContents.content}
+        </pre>
+      </p>
     </div>
   );
 };

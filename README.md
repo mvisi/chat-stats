@@ -1,3 +1,19 @@
+## Stats to calculate order
+
+- [ ] Total messages
+- [ ] Messages per user
+- [ ] Avarage message length for group/user
+- [ ] Medias per user
+- [ ] Links per user
+- [ ] Unique words spoken per group/user (group can be calculated after calculating user)
+- [ ] Longest streak
+- [ ] Longest moment of silence
+- [ ] Emojis used per user/group
+  - [ ] Unique Emojis
+  - [ ] Most used emojis
+- [ ] Messages per day/month graphs per user and in overall
+- [ ]
+
 ## Brainstorm
 
 - [ ] Message length bar with a box (??) graph

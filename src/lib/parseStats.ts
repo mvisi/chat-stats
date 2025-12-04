@@ -1,4 +1,5 @@
 import { parseChatFile } from "@/lib/utils";
+import { Message } from "whatsapp-chat-parser";
 
 export default function parseStats(fileContents: {
   content: string;
@@ -38,4 +39,43 @@ export default function parseStats(fileContents: {
     topSender,
     bottomSender,
   };
+}
+
+// HERE IS THE REAL FUNCTION
+
+export function parseStatsNew(fileContents: {
+  content: string;
+  filename: string;
+}) {
+  const messages = parseChatFile(fileContents.content);
+  const { systemParticipants, allParticipants, realParticipants } =
+    getBasics(messages);
+
+  // Loop preparations
+  const messageCountByAuthor: Record<string, number> = {};
+  const avarageMessageLengthByAuthor: Record<string, number> = {};
+  const mediaMessageCountByAuthor: Record<string, number> = {};
+  const linkMessageCountByAuthor: Record<string, number> = {};
+  const emojiUsageByAuthor: Record<string, number> = {};
+  const wordCountByAuthor: Record<string, number> = {};
+  // ...
+
+  // THE BIG LOOP
+  for (const msg of messages) {
+  }
+
+  return {};
+}
+
+function getBasics(messages: Message[]) {
+  const systemParticipants = new Set(["SYSTEM", "ERROR", "Meta AI"]);
+
+  const allParticipants: Set<string> = new Set(
+    messages.map((msg) => msg.author ?? "SYSTEM"),
+  );
+
+  const realParticipants: Set<string> =
+    allParticipants.difference(systemParticipants);
+
+  return { systemParticipants, allParticipants, realParticipants };
 }

@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as whatsapp from "whatsapp-chat-parser";
+import { processMessageTypes } from "./helperParsers";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -8,5 +9,6 @@ export function cn(...inputs: ClassValue[]) {
 
 export function parseChatFile(fileContent: string) {
   const messages = whatsapp.parseString(fileContent);
-  return messages;
+  const typedMessages = processMessageTypes(messages);
+  return typedMessages;
 }

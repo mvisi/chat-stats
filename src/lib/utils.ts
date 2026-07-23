@@ -8,7 +8,9 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function parseChatFile(fileContent: string) {
-  const messages = whatsapp.parseString(fileContent);
+  const messages = whatsapp.parseString(fileContent, {
+    parseAttachments: true,
+  });
   const typedMessages = processMessageTypes(messages);
   return typedMessages;
 }

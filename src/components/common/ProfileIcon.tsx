@@ -1,6 +1,19 @@
-const ProfileIcon = ({ profileName }: { profileName: string }) => {
+import { cn } from "@/lib/utils";
+
+const ProfileIcon = ({
+  profileName,
+  className,
+}: {
+  profileName: string;
+  className?: string;
+}) => {
   return (
-    <div className="bg-accent text-accent-foreground mr-4 flex h-12 w-12 items-center justify-center rounded-full text-xl font-bold">
+    <div
+      className={cn(
+        "bg-accent text-accent-foreground flex size-12 items-center justify-center rounded-full text-xl font-bold",
+        className,
+      )}
+    >
       {profileName.charAt(0).toUpperCase()}
     </div>
   );

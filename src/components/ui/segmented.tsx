@@ -14,6 +14,7 @@ export function Segmented<T extends string>({
   label,
   className,
   size = "sm",
+  fullWidth = false,
 }: {
   value: T;
   onChange: (value: T) => void;
@@ -21,12 +22,17 @@ export function Segmented<T extends string>({
   label: string;
   className?: string;
   size?: "sm" | "md";
+  fullWidth?: boolean;
 }) {
   return (
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn("bg-secondary inline-flex items-center gap-0.5 rounded-full p-0.5", className)}
+      className={cn(
+        "bg-inset items-center gap-0.5 rounded-lg border p-0.5",
+        fullWidth ? "grid w-full auto-cols-fr grid-flow-col" : "inline-flex max-w-full",
+        className,
+      )}
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -38,11 +44,11 @@ export function Segmented<T extends string>({
             aria-checked={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "rounded-full font-medium whitespace-nowrap transition-colors",
-              size === "sm" ? "h-7 px-3 text-xs" : "h-8 px-3.5 text-[13px]",
+              "inline-flex items-center justify-center rounded-[6px] font-medium whitespace-nowrap transition-colors",
+              size === "sm" ? "h-8 px-2.5 text-xs sm:h-7 sm:px-3" : "h-9 px-3 text-[13px]",
               selected
-                ? "bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-card text-foreground border-border border"
+                : "text-muted-foreground hover:text-foreground border border-transparent",
             )}
           >
             {option.label}

@@ -60,7 +60,7 @@ export default function ActivitySection() {
         </CardBody>
       </Card>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-5 grid gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title="Time of day" description={`Peak hour: ${describePeakHour(peakHour)}`} />
           <CardBody>
@@ -68,15 +68,18 @@ export default function ActivitySection() {
           </CardBody>
         </Card>
         <Card>
-          <CardHeader title="Day of week" description={`${weekdayName(peakDay)}s are busiest · ${formatPercent(weekendShare)} on weekends`} />
+          <CardHeader
+            title="Day of week"
+            description={`${weekdayName(peakDay)}s are busiest · ${formatPercent(weekendShare)} on weekends`}
+          />
           <CardBody>
             <ColumnChart data={weekdayData(stats.weekday)} />
           </CardBody>
         </Card>
       </div>
 
-      <Card className="mt-6">
-        <CardHeader title="Weekly rhythm" description="Every hour of every weekday. Stronger color means busier." />
+      <Card className="mt-5 sm:mt-6">
+        <CardHeader title="Weekly rhythm" description="Every hour of every weekday. Darker tone means busier." />
         <CardBody>
           <Punchcard punchcard={stats.punchcard} />
         </CardBody>
@@ -84,17 +87,17 @@ export default function ActivitySection() {
 
       {stats.persons.length > 1 ? (
         <>
-          <SectionTitle title="Body clocks" description="When each person is most active. The brightest bar is their peak hour." />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <SectionTitle title="Body clocks" description="When each person is most active. Darkest bar marks their peak hour." />
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {stats.persons.slice(0, 12).map((person) => (
-              <Card key={person.name} className="p-5">
+              <Card key={person.name} className="hover:border-border-strong p-4 transition-colors sm:p-5">
                 <button type="button" onClick={() => openPerson(person.name)} className="w-full text-left">
                   <div className="flex items-center justify-between gap-2 text-sm font-medium">
                     <PersonLabel name={person.name} />
                     <span className="text-muted-foreground tabular shrink-0 text-xs">{describePeakHour(person.peakHour)}</span>
                   </div>
-                  <HourStrip hourly={person.hourly} color={colorFor(person.name)} className="mt-4" />
-                  <p className="text-muted-foreground mt-3 text-xs">
+                  <HourStrip hourly={person.hourly} color={colorFor(person.name)} className="mt-3.5" />
+                  <p className="text-muted-foreground mt-2.5 text-xs">
                     {formatPercent(person.nightShare)} after midnight · {formatPercent(person.morningShare)} before 9am
                   </p>
                 </button>
@@ -116,7 +119,7 @@ export default function ActivitySection() {
                 const Icon = { joined: LogIn, added: UserPlus, left: LogOut, removed: UserMinus }[event.action as "joined"] ?? LogIn;
                 const arriving = event.action === "joined" || event.action === "added";
                 return (
-                  <li key={`${event.ts}-${index}`} className="flex items-center gap-3 px-5 py-3 text-sm sm:px-6">
+                  <li key={`${event.ts}-${index}`} className="flex items-center gap-3 px-4 py-3 text-sm sm:px-6">
                     <span className={arriving ? "text-primary" : "text-destructive"}>
                       <Icon className="size-4" />
                     </span>

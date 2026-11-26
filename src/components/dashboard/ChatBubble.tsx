@@ -50,7 +50,9 @@ export default function ChatBubble({
   if (message.kind === "system" || !message.author) {
     return (
       <div className={cn("flex justify-center py-1", animate && "animate-bubble")}>
-        <span className="bg-secondary text-muted-foreground max-w-[85%] rounded-full px-3 py-1 text-center text-xs">{message.text}</span>
+        <span className="bg-secondary text-muted-foreground max-w-[85%] rounded-md px-2.5 py-1 text-center text-xs">
+          {message.text}
+        </span>
       </div>
     );
   }
@@ -60,20 +62,22 @@ export default function ChatBubble({
       <div className="w-7 shrink-0">{showHeader ? <Avatar name={message.author} size="sm" /> : null}</div>
       <div
         className={cn(
-          "bg-card max-w-[82%] rounded-2xl border px-3.5 py-2 shadow-[0_1px_1px_rgb(0_0_0/0.04)]",
-          showHeader && "rounded-bl-md",
+          "bg-card max-w-[85%] rounded-xl border px-3 py-2 sm:max-w-[80%]",
+          showHeader && "rounded-bl-sm",
           highlight && "ring-primary ring-2 ring-offset-2 ring-offset-[var(--inset)]",
         )}
       >
         {showHeader ? (
-          <p className="mb-0.5 flex items-center gap-1.5 text-xs font-semibold">
+          <p className="mb-0.5 flex items-center gap-1.5 text-xs font-medium">
             <span className="size-2 rounded-full" style={{ background: colorFor(message.author) }} />
             {message.author}
           </p>
         ) : null}
         <p className={cn("text-[14px] leading-snug break-words whitespace-pre-wrap", message.kind !== "text" && "text-muted-foreground italic")}>
           {bodyFor(message)}
-          <span className="text-muted-foreground tabular float-right mt-1.5 ml-3 text-[10px] not-italic">{formatTime(message.ts)}</span>
+          <span className="text-muted-foreground tabular float-right mt-1.5 ml-3 font-mono text-[10px] not-italic">
+            {formatTime(message.ts)}
+          </span>
         </p>
       </div>
     </div>

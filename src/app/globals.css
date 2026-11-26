@@ -40,13 +40,14 @@
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
 
-  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-bubble: bubble 0.28s cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
+  --animate-rise: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-bubble: bubble 0.24s cubic-bezier(0.2, 0.8, 0.2, 1.1) both;
+  --animate-sheet: sheet 0.24s cubic-bezier(0.2, 0.85, 0.25, 1) both;
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
@@ -57,7 +58,18 @@
   @keyframes bubble {
     from {
       opacity: 0;
-      transform: translateY(8px) scale(0.96);
+      transform: translateY(6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sheet {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
     }
     to {
       opacity: 1;
@@ -68,78 +80,80 @@
 
 :root {
   color-scheme: light;
-  --background: #f6f6f3;
+  /* Warm alabaster paper & deep charcoal ink */
+  --background: #faf9f5;
   --card: #ffffff;
-  --inset: #f6f6f3;
-  --foreground: #191919;
-  --muted-foreground: #666666;
-  --primary: #0b7d52;
+  --inset: #f2f0e8;
+  --foreground: #141413;
+  --muted-foreground: #66655f;
+  --primary: #c96442;
   --primary-foreground: #ffffff;
-  --primary-soft: #e4f4ec;
-  --secondary: #efefec;
-  --muted: #efefec;
-  --destructive: #c93233;
-  --border: rgba(11, 11, 11, 0.09);
-  --border-strong: rgba(11, 11, 11, 0.16);
-  --grid: #e7e7e7;
-  --axis: #c2c2c2;
+  --primary-soft: #f6eae4;
+  --secondary: #eceae2;
+  --muted: #eceae2;
+  --destructive: #b83b32;
+  --border: rgba(20, 20, 19, 0.09);
+  --border-strong: rgba(20, 20, 19, 0.18);
+  --grid: #e8e5dc;
+  --axis: #c9c6bc;
 
-  /* Categorical slots for people — fixed order, validated for CVD. */
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --series-4: #f2a600;
-  --series-5: #ee7fac;
-  --series-6: #008a17;
-  --series-7: #6a4ce2;
-  --series-8: #ec4647;
-  --series-other: #a8a8a8;
-  --on-series-4: #0b0b0b;
+  /* Editorial categorical slots — muted, balanced, CVD-safe. */
+  --series-1: #c96442;
+  --series-2: #3d6b99;
+  --series-3: #3e7b67;
+  --series-4: #c9922b;
+  --series-5: #8e5b88;
+  --series-6: #5e7a4b;
+  --series-7: #5661b3;
+  --series-8: #b84a52;
+  --series-other: #9e9c94;
+  --on-series-4: #141413;
 
-  /* Sequential ramp (one hue) for heatmaps. */
-  --heat-0: #eeeeea;
-  --heat-1: #c4e7d5;
-  --heat-2: #7fcaa4;
-  --heat-3: #2f9e6c;
-  --heat-4: #0b6b45;
+  /* Monochrome terracotta sequential ramp for heatmaps. */
+  --heat-0: #eceae2;
+  --heat-1: #efd5c8;
+  --heat-2: #e1a78e;
+  --heat-3: #cf7a59;
+  --heat-4: #a34728;
   --heat-ink: #ffffff;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0b0b0b;
-  --card: #191919;
-  --inset: #121212;
-  --foreground: #efefef;
-  --muted-foreground: #9c9c9c;
-  --primary: #3ccf91;
-  --primary-foreground: #04140d;
-  --primary-soft: #11291e;
-  --secondary: #242424;
-  --muted: #242424;
-  --destructive: #eb6263;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --grid: #2a2a2a;
-  --axis: #474747;
+  /* Deep warm charcoal & alabaster ink */
+  --background: #141413;
+  --card: #1c1b19;
+  --inset: #242320;
+  --foreground: #f0eee6;
+  --muted-foreground: #9b9990;
+  --primary: #da7756;
+  --primary-foreground: #141413;
+  --primary-soft: #2d201b;
+  --secondary: #272623;
+  --muted: #272623;
+  --destructive: #e06c65;
+  --border: rgba(240, 238, 230, 0.09);
+  --border-strong: rgba(240, 238, 230, 0.18);
+  --grid: #2a2926;
+  --axis: #484640;
 
-  --series-1: #338ced;
-  --series-2: #e76624;
-  --series-3: #00a888;
-  --series-4: #d28e05;
-  --series-5: #e24d8b;
-  --series-6: #0aac23;
-  --series-7: #9887ef;
-  --series-8: #eb6263;
-  --series-other: #6b6b6b;
-  --on-series-4: #ffffff;
+  --series-1: #da7756;
+  --series-2: #6699cc;
+  --series-3: #5ca88e;
+  --series-4: #dfad4b;
+  --series-5: #b984b2;
+  --series-6: #84a86b;
+  --series-7: #8a94df;
+  --series-8: #dc767d;
+  --series-other: #6d6b64;
+  --on-series-4: #141413;
 
-  --heat-0: #222222;
-  --heat-1: #12382a;
-  --heat-2: #18664a;
-  --heat-3: #23a06f;
-  --heat-4: #5fe0a8;
-  --heat-ink: #04140d;
+  --heat-0: #242320;
+  --heat-1: #3e261e;
+  --heat-2: #6b3929;
+  --heat-3: #a85438;
+  --heat-4: #da7756;
+  --heat-ink: #141413;
 }
 
 @layer base {
@@ -149,16 +163,18 @@
 
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 30%, transparent);
+    background: color-mix(in oklab, var(--primary) 26%, transparent);
   }
 
   button:not(:disabled),
@@ -172,8 +188,8 @@
   }
 
   dialog::backdrop {
-    background: rgb(0 0 0 / 0.55);
-    backdrop-filter: blur(4px);
+    background: rgb(20 20 19 / 0.56);
+    backdrop-filter: blur(2px);
   }
 }
 
@@ -196,6 +212,10 @@
 
   .text-pretty {
     text-wrap: pretty;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }
 

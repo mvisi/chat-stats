@@ -43,7 +43,7 @@ export function CalendarHeatmap({
   const lastKey = dayKey(last);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       {collapse ? (
         <div className="scrollbar-none -mx-1 overflow-x-auto px-1">
           <Segmented
@@ -56,7 +56,7 @@ export function CalendarHeatmap({
       ) : null}
       <div
         ref={tipAttach}
-        className="relative -mx-1 overflow-x-auto px-1 pb-2"
+        className="relative -mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
         onMouseOver={(event) => {
           const target = (event.target as HTMLElement).closest<HTMLElement>("[data-day]");
           if (!target) return tipHide();
@@ -66,7 +66,7 @@ export function CalendarHeatmap({
           tipShow(
             target,
             <>
-              <span className="font-semibold">{formatInteger(count)} messages</span>
+              <span className="font-medium">{formatInteger(count)} messages</span>
               <br />
               {formatDate(new Date(y, m - 1, d))}
             </>,
@@ -74,7 +74,7 @@ export function CalendarHeatmap({
         }}
         onMouseLeave={tipHide}
       >
-        <div className="flex w-max flex-col gap-6">
+        <div className="flex w-max flex-col gap-5">
           {shown.map((year) => (
             <YearGrid
               key={year}
@@ -90,7 +90,10 @@ export function CalendarHeatmap({
         </div>
         {tipNode}
       </div>
-      <HeatLegend />
+      <div className="flex items-center justify-between gap-3">
+        <HeatLegend />
+        <span className="text-muted-foreground text-[11px] sm:hidden">Swipe to scroll →</span>
+      </div>
     </div>
   );
 }
@@ -142,7 +145,7 @@ function YearGrid({
         tabIndex={count > 0 ? 0 : -1}
         disabled={!onSelectDay || count === 0}
         onClick={() => onSelectDay?.(key)}
-        className={cn("size-[11px] rounded-[3px] transition-transform hover:scale-125 disabled:cursor-default", outside && "opacity-40")}
+        className={cn("size-[11px] rounded-[2px] transition-transform hover:scale-125 disabled:cursor-default", outside && "opacity-35")}
         style={{ background: heatColor(level(count)) }}
       />,
     );
@@ -150,8 +153,8 @@ function YearGrid({
 
   return (
     <div className="flex gap-2">
-      <div className="text-muted-foreground grid shrink-0 grid-rows-[14px_repeat(7,11px)] gap-[3px] pr-1 text-[10px] leading-[11px]">
-        <span className="text-foreground text-[11px] font-semibold">{showYear ? year : ""}</span>
+      <div className="bg-card text-muted-foreground sticky left-0 z-10 grid shrink-0 grid-rows-[14px_repeat(7,11px)] gap-[3px] pr-1.5 text-[10px] leading-[11px]">
+        <span className="text-foreground font-mono text-[11px] font-medium">{showYear ? year : ""}</span>
         {WEEKDAYS_SHORT.map((day, index) => (
           <span key={day}>{index % 2 === 1 ? day : ""}</span>
         ))}
@@ -183,17 +186,19 @@ export function Punchcard({ punchcard }: { punchcard: number[] }) {
 
   return (
     <div className="space-y-3">
-      <div ref={tipAttach} className="relative overflow-x-auto pb-1" onMouseLeave={tipHide}>
-        <div className="grid min-w-[560px] grid-cols-[2.25rem_repeat(24,minmax(0,1fr))] gap-[3px]">
-          <span />
+      <div ref={tipAttach} className="relative -mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" onMouseLeave={tipHide}>
+        <div className="grid min-w-[540px] grid-cols-[2.5rem_repeat(24,minmax(0,1fr))] gap-[3px]">
+          <span className="bg-card sticky left-0 z-10" />
           {Array.from({ length: 24 }, (_, hour) => (
-            <span key={hour} className="text-muted-foreground text-center text-[10px]">
+            <span key={hour} className="text-muted-foreground text-center font-mono text-[10px]">
               {hour % 3 === 0 ? formatHour(hour) : ""}
             </span>
           ))}
           {WEEK_ORDER.map((day) => (
             <Row key={day}>
-              <span className="text-muted-foreground self-center text-[11px]">{WEEKDAYS_SHORT[day]}</span>
+              <span className="bg-card text-muted-foreground sticky left-0 z-10 self-center pr-1.5 text-[11px]">
+                {WEEKDAYS_SHORT[day]}
+              </span>
               {Array.from({ length: 24 }, (_, hour) => {
                 const value = punchcard[day * 24 + hour];
                 return (
@@ -201,11 +206,11 @@ export function Punchcard({ punchcard }: { punchcard: number[] }) {
                     key={hour}
                     tabIndex={0}
                     aria-label={`${WEEKDAYS_SHORT[day]} ${formatHour(hour)}: ${value} messages`}
-                    className="aspect-square rounded-[4px] transition-transform hover:scale-110"
+                    className="aspect-square rounded-[3px] transition-transform hover:scale-110"
                     style={{ background: heatColor(level(value)) }}
                     {...tipBind(
                       <>
-                        <span className="font-semibold">{formatInteger(value)} messages</span>
+                        <span className="font-medium">{formatInteger(value)} messages</span>
                         <br />
                         {WEEKDAYS_SHORT[day]} {formatHour(hour)}–{formatHour((hour + 1) % 24)} · {formatPercent(value / total)}
                       </>,
@@ -218,7 +223,10 @@ export function Punchcard({ punchcard }: { punchcard: number[] }) {
         </div>
         {tipNode}
       </div>
-      <HeatLegend />
+      <div className="flex items-center justify-between gap-3">
+        <HeatLegend />
+        <span className="text-muted-foreground text-[11px] sm:hidden">Swipe to scroll →</span>
+      </div>
     </div>
   );
 }
@@ -241,24 +249,24 @@ export function ReplyMatrix({ people, counts }: { people: string[]; counts: numb
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <p className="text-muted-foreground text-xs">Rows reply to columns.</p>
         <Segmented
           label="Matrix values"
           value={mode}
           onChange={setMode}
           options={[
-            { value: "share", label: "% of their replies" },
+            { value: "share", label: "% of replies" },
             { value: "count", label: "Count" },
           ]}
         />
       </div>
-      <div ref={tipAttach} className="relative overflow-x-auto" onMouseLeave={tipHide}>
+      <div ref={tipAttach} className="relative -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" onMouseLeave={tipHide}>
         <table className="w-full border-separate border-spacing-[3px] text-xs">
           <thead>
             <tr>
-              <th className="w-32" />
+              <th className="bg-card sticky left-0 z-10 w-28 sm:w-32" />
               {people.map((name) => (
                 <th key={name} className="pb-1 font-normal" title={name}>
                   <Avatar name={name} size="sm" />
@@ -270,27 +278,28 @@ export function ReplyMatrix({ people, counts }: { people: string[]; counts: numb
           <tbody>
             {people.map((row, rowIndex) => (
               <tr key={row}>
-                <th scope="row" className="max-w-32 pr-2 text-left font-normal">
+                <th scope="row" className="bg-card sticky left-0 z-10 max-w-28 pr-2 text-left font-normal sm:max-w-32">
                   <PersonLabel name={row} />
                 </th>
                 {people.map((column, columnIndex) => {
                   const value = values[rowIndex][columnIndex];
                   const raw = counts[rowIndex][columnIndex];
                   if (rowIndex === columnIndex) {
-                    return <td key={column} className="bg-inset h-9 min-w-9 rounded-md" aria-hidden />;
+                    return <td key={column} className="bg-inset h-9 min-w-9 rounded-[4px]" aria-hidden />;
                   }
                   const lvl = level(value);
                   return (
                     <td
                       key={column}
                       tabIndex={0}
-                      className="tabular h-9 min-w-9 rounded-md text-center font-medium"
+                      className="tabular h-9 min-w-9 rounded-[4px] text-center font-medium"
                       style={{ background: heatColor(lvl), color: lvl >= 3 ? "var(--heat-ink)" : undefined }}
                       {...tipBind(
                         <>
-                          <span className="font-semibold">{row}</span> → {column}
+                          <span className="font-medium">{row}</span> → {column}
                           <br />
-                          {formatInteger(raw)} replies · {formatPercent(rowTotals[rowIndex] ? raw / rowTotals[rowIndex] : 0)} of {row.split(" ")[0]}&apos;s
+                          {formatInteger(raw)} replies · {formatPercent(rowTotals[rowIndex] ? raw / rowTotals[rowIndex] : 0)} of{" "}
+                          {row.split(" ")[0]}&apos;s
                         </>,
                       )}
                     >

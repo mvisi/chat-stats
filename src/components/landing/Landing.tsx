@@ -3,18 +3,12 @@
 import {
   AlertCircle,
   ArrowRight,
-  AudioLines,
-  Clapperboard,
+  ArrowUpRight,
   Github,
   Lock,
-  MessagesSquare,
-  Network,
-  Search,
   Sparkles,
-  Trophy,
-  UploadCloud,
+  Upload,
   WifiOff,
-  Zap,
 } from "lucide-react";
 import { useState } from "react";
 import { useDropzone } from "react-dropzone";
@@ -38,59 +32,66 @@ export default function Landing({
   onDemo: () => void;
 }) {
   return (
-    <div className="relative min-h-dvh overflow-x-clip">
-      <BackgroundGlow />
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <Logo />
-        <nav className="flex items-center gap-1">
-          <a href="#how" className="text-muted-foreground hover:text-foreground hidden rounded-full px-3 py-2 text-sm sm:inline">
-            How to export
-          </a>
-          <a href="#privacy" className="text-muted-foreground hover:text-foreground hidden rounded-full px-3 py-2 text-sm sm:inline">
-            Privacy
-          </a>
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Source code on GitHub"
-            className="text-muted-foreground hover:bg-secondary hover:text-foreground inline-flex size-9 items-center justify-center rounded-full"
-          >
-            <Github className="size-[18px]" />
-          </a>
-          <ThemeToggle />
-        </nav>
+    <div className="min-h-dvh">
+      <header className="border-b">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:h-16 sm:px-6">
+          <Logo />
+          <nav className="flex items-center gap-1 sm:gap-2">
+            <a
+              href="#how"
+              className="text-muted-foreground hover:text-foreground hidden rounded-lg px-3 py-2 text-sm transition-colors sm:inline-flex"
+            >
+              How to export
+            </a>
+            <a
+              href="#privacy"
+              className="text-muted-foreground hover:text-foreground hidden rounded-lg px-3 py-2 text-sm transition-colors sm:inline-flex"
+            >
+              Privacy
+            </a>
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Source code on GitHub"
+              className="text-muted-foreground hover:bg-secondary hover:text-foreground inline-flex size-9 items-center justify-center rounded-lg transition-colors"
+            >
+              <Github className="size-[18px]" />
+            </a>
+            <ThemeToggle />
+          </nav>
+        </div>
       </header>
 
-      <main className="relative z-10">
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-8 pb-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
+      <main>
+        <section className="mx-auto max-w-5xl px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14 lg:pt-20">
           <div className="animate-rise">
-            <p className="bg-card text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
-              <Lock className="text-primary size-3.5" />
-              100% on-device · nothing is uploaded
+            <p className="text-muted-foreground font-mono text-[11px] tracking-[0.12em] uppercase">
+              On-device analytics · Nothing uploaded
             </p>
-            <h1 className="mt-6 text-[clamp(2.6rem,6vw,4.4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance">
-              Your group chat,{" "}
-              <span className="font-display text-primary font-normal tracking-[-0.01em] italic">decoded.</span>
+            <h1 className="font-display mt-4 text-[clamp(2.5rem,9vw,4.25rem)] leading-[1.02] font-normal tracking-[-0.02em] text-balance">
+              Your group chat, <span className="text-primary italic">decoded.</span>
             </h1>
-            <p className="text-muted-foreground mt-5 max-w-xl text-lg leading-relaxed text-pretty">
-              Drop in a WhatsApp or Telegram export and get the whole story: who carries the conversation, who
-              replies fastest, the inside jokes, the 3am spirals — plus a shareable Wrapped.
+            <p className="text-muted-foreground mt-4 max-w-lg text-[15px] leading-relaxed text-pretty sm:text-base">
+              Open a WhatsApp or Telegram export to see who carries the conversation, who replies fastest,
+              the inside jokes, the 3am spirals — plus a shareable Wrapped story.
             </p>
 
-            <div className="mt-8 max-w-xl">
+            <div className="mt-7 max-w-lg space-y-3">
               <Dropzone ready={ready} error={error} onFile={onFile} />
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <Button variant="ink" onClick={onDemo} disabled={!ready}>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Button variant="ink" onClick={onDemo} disabled={!ready} className="w-full sm:w-auto">
                   <Sparkles />
                   Explore a demo chat
                 </Button>
-                <span className="text-muted-foreground text-xs">WhatsApp .txt / .zip (iPhone &amp; Android) · Telegram .json</span>
+                <span className="text-muted-foreground text-center text-xs sm:text-left">
+                  WhatsApp .txt / .zip · Telegram .json
+                </span>
               </div>
             </div>
           </div>
 
-          <HeroPreview />
+          <HeroSpecimen />
         </section>
 
         <Features />
@@ -98,26 +99,12 @@ export default function Landing({
         <Privacy />
       </main>
 
-      <footer className="text-muted-foreground relative z-10 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t px-4 py-8 text-sm sm:px-6">
-        <Logo />
-        <p>Open source. No accounts, no tracking, no servers.</p>
+      <footer className="border-t">
+        <div className="text-muted-foreground mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 px-4 py-8 text-xs sm:flex-row sm:items-center sm:px-6 sm:text-sm">
+          <Logo />
+          <p>Open source. No accounts, no tracking, no servers.</p>
+        </div>
       </footer>
-    </div>
-  );
-}
-
-function BackgroundGlow() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[720px] overflow-hidden">
-      <div className="bg-primary/15 absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full blur-3xl" />
-      <div
-        className="absolute inset-0 opacity-[0.35] dark:opacity-[0.18]"
-        style={{
-          backgroundImage: "radial-gradient(var(--border-strong) 1px, transparent 1px)",
-          backgroundSize: "22px 22px",
-          maskImage: "linear-gradient(to bottom, black, transparent 85%)",
-        }}
-      />
     </div>
   );
 }
@@ -126,7 +113,7 @@ function Dropzone({ ready, error, onFile }: { ready: boolean; error?: string; on
   const [rejection, setRejection] = useState<string | null>(null);
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     multiple: false,
-    noClick: true,
+    noClick: false,
     disabled: !ready,
     accept: {
       "text/plain": [".txt"],
@@ -138,7 +125,7 @@ function Dropzone({ ready, error, onFile }: { ready: boolean; error?: string; on
       setRejection(null);
       if (files[0]) onFile(files[0]);
     },
-    onDropRejected: () => setRejection("That file type isn't supported. Use a .txt, .zip or .json export."),
+    onDropRejected: () => setRejection("Unsupported file type. Choose a .txt, .zip or .json export."),
   });
 
   const message = rejection ?? error;
@@ -147,82 +134,119 @@ function Dropzone({ ready, error, onFile }: { ready: boolean; error?: string; on
     <div
       {...getRootProps()}
       className={cn(
-        "bg-card group relative overflow-hidden rounded-2xl border-2 border-dashed p-6 transition-all sm:p-7",
-        isDragActive ? "border-primary bg-primary-soft scale-[1.01]" : "border-border-strong hover:border-primary/60",
-        message && !isDragActive && "border-destructive/60",
+        "bg-card group relative cursor-pointer rounded-xl border border-dashed p-5 transition-colors sm:p-6",
+        isDragActive
+          ? "border-primary bg-primary-soft"
+          : "border-border-strong hover:border-foreground/40",
+        message && !isDragActive && "border-destructive",
       )}
     >
       <input {...getInputProps()} aria-label="Chat export file" />
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-4">
         <div
           className={cn(
-            "flex size-14 shrink-0 items-center justify-center rounded-2xl transition-colors",
-            message && !isDragActive ? "bg-destructive/10 text-destructive" : "bg-primary-soft text-primary",
+            "flex size-11 shrink-0 items-center justify-center rounded-lg border transition-colors",
+            message && !isDragActive
+              ? "border-destructive/30 bg-destructive/10 text-destructive"
+              : "bg-inset text-foreground",
           )}
         >
-          {message && !isDragActive ? <AlertCircle className="size-6" /> : <UploadCloud className="size-6" />}
+          {message && !isDragActive ? <AlertCircle className="size-5" /> : <Upload className="size-5" />}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-semibold tracking-tight">{isDragActive ? "Drop it like it's hot" : "Drop your chat export here"}</p>
-          <p className={cn("mt-0.5 text-sm", message && !isDragActive ? "text-destructive" : "text-muted-foreground")} role={message ? "alert" : undefined}>
-            {message && !isDragActive ? message : "Your file is read locally and never leaves this tab."}
+          <p className="text-[15px] font-medium tracking-[-0.01em]">
+            {isDragActive ? "Release to analyse" : "Select or drop a chat export"}
+          </p>
+          <p
+            className={cn("mt-0.5 text-[13px] leading-snug", message && !isDragActive ? "text-destructive" : "text-muted-foreground")}
+            role={message ? "alert" : undefined}
+          >
+            {message && !isDragActive ? message : "Processed locally in your browser. Never uploaded."}
           </p>
         </div>
-        <Button onClick={open} disabled={!ready} className="hidden sm:inline-flex">
-          Choose file
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={!ready}
+          onClick={(event) => {
+            event.stopPropagation();
+            open();
+          }}
+          className="hidden sm:inline-flex"
+        >
+          Browse
         </Button>
       </div>
-      <Button onClick={open} disabled={!ready} className="mt-4 w-full sm:hidden">
-        Choose file
-      </Button>
     </div>
   );
 }
 
-function HeroPreview() {
-  const heat = Array.from({ length: 7 * 17 }, (_, index) => {
+function HeroSpecimen() {
+  const heat = Array.from({ length: 7 * 16 }, (_, index) => {
     const day = index % 7;
     const wave = Math.sin(index * 0.37) + Math.cos(index * 1.7) + (day >= 5 ? 1.2 : 0);
     return Math.max(0, Math.min(4, Math.round(wave + 1.6)));
   });
+
   return (
-    <div aria-hidden className="relative mx-auto hidden w-full max-w-md select-none lg:block">
-      <div className="bg-card animate-rise absolute top-0 right-6 left-0 rotate-[-3deg] rounded-2xl border p-5 shadow-xl [animation-delay:120ms]">
-        <p className="text-muted-foreground text-xs font-medium">Class Clown 🤡</p>
-        <div className="mt-3 flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-full text-sm font-semibold text-white" style={{ background: "var(--series-2)" }}>
-            LB
-          </span>
+    <div aria-hidden className="hidden select-none lg:block">
+      <div className="bg-card overflow-hidden rounded-xl border">
+        <div className="flex items-center justify-between border-b px-5 py-3.5">
           <div>
-            <p className="font-semibold">Leo Brandt</p>
-            <p className="text-muted-foreground text-sm">Made people laugh 412 times</p>
+            <p className="text-sm font-medium">Weekend Crew</p>
+            <p className="text-muted-foreground text-xs">6 people · 4,182 messages</p>
           </div>
+          <span className="bg-inset text-muted-foreground rounded-md px-2 py-0.5 font-mono text-[11px]">
+            2024–2026
+          </span>
         </div>
-      </div>
 
-      <div className="bg-card animate-rise relative mt-28 ml-10 rotate-[2deg] rounded-2xl border p-5 shadow-xl [animation-delay:220ms]">
-        <div className="flex items-baseline justify-between">
-          <p className="text-sm font-semibold">Activity</p>
-          <p className="text-muted-foreground text-xs">peak: Sat 10pm</p>
-        </div>
-        <div className="mt-3 grid auto-cols-max grid-flow-col grid-rows-7 gap-[3px]">
-          {heat.map((level, index) => (
-            <span key={index} className="size-[15px] rounded-[3px]" style={{ background: `var(--heat-${level})` }} />
+        <div className="grid grid-cols-3 divide-x border-b">
+          {[
+            ["Peak hour", "10pm"],
+            ["Median reply", "48s"],
+            ["Longest streak", "29d"],
+          ].map(([label, value]) => (
+            <div key={label} className="px-4 py-3.5">
+              <p className="text-muted-foreground text-[11px]">{label}</p>
+              <p className="tabular mt-0.5 text-lg font-medium tracking-tight">{value}</p>
+            </div>
           ))}
         </div>
-        <div className="mt-4 flex h-2 overflow-hidden rounded-full">
-          {[34, 22, 18, 12, 9, 5].map((share, index) => (
-            <span key={index} style={{ width: `${share}%`, background: `var(--series-${index + 1})` }} className="border-card h-full border-r-2 last:border-r-0" />
-          ))}
-        </div>
-      </div>
 
-      <div className="animate-rise relative mt-6 mr-8 space-y-2 [animation-delay:320ms]">
-        <div className="bg-card w-fit max-w-[80%] rounded-2xl rounded-bl-md border px-4 py-2.5 text-sm shadow-lg">
-          who replies fastest in here? 👀
-        </div>
-        <div className="bg-primary text-primary-foreground ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md px-4 py-2.5 text-sm shadow-lg">
-          Maya. median reply: 48 seconds ⚡
+        <div className="space-y-4 p-5">
+          <div>
+            <div className="mb-2 flex items-baseline justify-between">
+              <p className="text-xs font-medium">Daily activity</p>
+              <p className="text-muted-foreground text-[11px]">Sat evenings peak</p>
+            </div>
+            <div className="grid auto-cols-max grid-flow-col grid-rows-7 gap-[3px]">
+              {heat.map((level, index) => (
+                <span key={index} className="size-[14px] rounded-[2px]" style={{ background: `var(--heat-${level})` }} />
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-2 flex items-baseline justify-between">
+              <p className="text-xs font-medium">Share of voice</p>
+              <p className="text-muted-foreground text-[11px]">6 members</p>
+            </div>
+            <div className="flex h-2.5 gap-[2px] overflow-hidden rounded-sm">
+              {[32, 22, 18, 13, 9, 6].map((share, index) => (
+                <span key={index} style={{ width: `${share}%`, background: `var(--series-${index + 1})` }} className="h-full" />
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-inset flex items-center justify-between rounded-lg px-3.5 py-2.5 text-xs">
+            <span>
+              <span className="text-muted-foreground">Class Clown · </span>
+              <span className="font-medium">Leo Brandt</span>
+            </span>
+            <span className="text-muted-foreground tabular">412 laughs</span>
+          </div>
         </div>
       </div>
     </div>
@@ -230,31 +254,35 @@ function HeroPreview() {
 }
 
 const FEATURES = [
-  { icon: Trophy, title: "18 superlatives", text: "Class Clown, Night Owl, Conversation Killer, The Lurker — awarded from real behaviour, not vibes." },
-  { icon: Clapperboard, title: "Wrapped, for your chat", text: "A tap-through story of your chat's year, with slides you can save as images and share." },
-  { icon: Network, title: "Who talks to whom", text: "Reply matrix, network graph and best duos. Find out who really carries the group." },
-  { icon: Zap, title: "Reply speed", text: "Median reply times and distributions per person. The receipts you always wanted." },
-  { icon: AudioLines, title: "Replay the chaos", text: "Relive the busiest 10 minutes in the chat's history, message by message." },
-  { icon: Search, title: "Search & word trends", text: "Full-text search with context, and compare how often words show up over time." },
+  { num: "01", title: "18 superlatives", text: "Class Clown, Night Owl, Conversation Killer, The Lurker — derived from real behaviour." },
+  { num: "02", title: "Chat Wrapped", text: "A tap-through editorial story of your chat, with slides you can save or share as PNGs." },
+  { num: "03", title: "Who talks to whom", text: "Reply matrix, interactive network graph and best duos across the entire conversation." },
+  { num: "04", title: "Reply speed", text: "Median response times and speed distributions per person, sorted fastest first." },
+  { num: "05", title: "Replay the chaos", text: "Relive the busiest 10-minute burst in the chat's history, message by message." },
+  { num: "06", title: "Search & word trends", text: "Full-text local search with message context, plus multi-term trend comparisons over time." },
 ];
 
 function Features() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <div className="max-w-2xl">
-        <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Everything your chat has been hiding.</h2>
-        <p className="text-muted-foreground mt-3 text-lg">Over 60 stats, filterable by date range and people, computed in milliseconds.</p>
-      </div>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="bg-card rounded-2xl border p-6">
-            <div className="bg-primary-soft text-primary flex size-10 items-center justify-center rounded-xl">
-              <Icon className="size-5" />
+    <section className="border-t">
+      <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="max-w-xl">
+          <h2 className="font-display text-3xl font-normal tracking-[-0.02em] text-balance sm:text-4xl">
+            Everything your chat has been hiding.
+          </h2>
+          <p className="text-muted-foreground mt-2.5 text-[15px] leading-relaxed sm:text-base">
+            Over 60 metrics, filterable by date range and people, computed in milliseconds on your device.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-px overflow-hidden rounded-xl border bg-[var(--border)] sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map(({ num, title, text }) => (
+            <div key={title} className="bg-card p-5 sm:p-6">
+              <span className="text-muted-foreground font-mono text-[11px]">{num}</span>
+              <h3 className="mt-2.5 text-[15px] font-medium tracking-[-0.01em]">{title}</h3>
+              <p className="text-muted-foreground mt-1.5 text-[13px] leading-relaxed sm:text-sm">{text}</p>
             </div>
-            <h3 className="mt-4 font-semibold tracking-tight">{title}</h3>
-            <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{text}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -262,57 +290,64 @@ function Features() {
 
 const EXPORT_STEPS = {
   iphone: [
-    "Open the chat in WhatsApp and tap the name at the top.",
+    "Open the chat in WhatsApp and tap the chat name at the top.",
     "Scroll down and tap Export Chat.",
-    "Choose Without Media — it's faster and stats don't need photos.",
-    "Save the .zip to Files (or AirDrop it to your computer), then drop it here.",
+    "Choose Without Media — faster and stats don't need photos.",
+    "Save the .zip to Files (or AirDrop it), then open it above.",
   ],
   android: [
     "Open the chat in WhatsApp and tap ⋮ in the top-right corner.",
     "Tap More → Export chat.",
     "Choose Without media.",
-    "Save the .txt (or .zip) to your device or Drive, then drop it here.",
+    "Save the .txt or .zip to your device or Drive, then open it above.",
   ],
   telegram: [
-    "Open Telegram Desktop (exports aren't available on mobile).",
-    "Open the chat, click ⋮ → Export chat history.",
-    "Untick photos/videos, and set Format to Machine-readable JSON.",
-    "Drop the exported result.json here.",
+    "Open Telegram Desktop (chat export isn't available on mobile).",
+    "Open the chat, then click ⋮ → Export chat history.",
+    "Uncheck photos/videos and set Format to Machine-readable JSON.",
+    "Select the exported result.json file above.",
   ],
 } as const;
 
 function HowToExport() {
   const [platform, setPlatform] = useState<keyof typeof EXPORT_STEPS>("iphone");
   return (
-    <section id="how" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <div className="bg-card grid gap-10 rounded-3xl border p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
-        <div>
-          <MessagesSquare className="text-primary size-8" />
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight">How to export a chat</h2>
-          <p className="text-muted-foreground mt-3">Takes about 20 seconds. Pick your app:</p>
-          <Segmented
-            className="mt-5"
-            size="md"
-            label="Platform"
-            value={platform}
-            onChange={setPlatform}
-            options={[
-              { value: "iphone", label: "WhatsApp · iPhone" },
-              { value: "android", label: "WhatsApp · Android" },
-              { value: "telegram", label: "Telegram" },
-            ]}
-          />
+    <section id="how" className="border-t">
+      <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+          <div>
+            <p className="text-muted-foreground font-mono text-[11px] tracking-[0.12em] uppercase">Export guide</p>
+            <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.02em] sm:text-4xl">
+              How to export a chat
+            </h2>
+            <p className="text-muted-foreground mt-2.5 text-[15px] leading-relaxed">
+              Takes about 20 seconds. Choose your platform:
+            </p>
+            <Segmented
+              className="mt-5"
+              size="md"
+              fullWidth
+              label="Platform"
+              value={platform}
+              onChange={setPlatform}
+              options={[
+                { value: "iphone", label: "iPhone" },
+                { value: "android", label: "Android" },
+                { value: "telegram", label: "Telegram" },
+              ]}
+            />
+          </div>
+          <ol className="divide-y overflow-hidden rounded-xl border bg-card">
+            {EXPORT_STEPS[platform].map((step, index) => (
+              <li key={step} className="flex gap-4 px-4 py-4 sm:px-5">
+                <span className="text-muted-foreground font-mono text-xs pt-0.5 shrink-0">
+                  0{index + 1}
+                </span>
+                <span className="text-sm leading-relaxed sm:text-[15px]">{step}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol className="space-y-3">
-          {EXPORT_STEPS[platform].map((step, index) => (
-            <li key={step} className="bg-inset flex gap-4 rounded-2xl p-4">
-              <span className="bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
-                {index + 1}
-              </span>
-              <span className="pt-0.5 text-[15px] leading-relaxed">{step}</span>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );
@@ -320,27 +355,59 @@ function HowToExport() {
 
 function Privacy() {
   const points = [
-    { icon: Lock, title: "Never uploaded", text: "Your file is read by your browser and analysed in a background thread. There is no server to send it to." },
-    { icon: WifiOff, title: "Enforced, not promised", text: "A strict Content-Security-Policy blocks the page from contacting any other website. Even if we wanted to, we couldn't." },
-    { icon: Github, title: "Open source", text: "Every line is public. No analytics, no cookies, no accounts. Close the tab and it's gone." },
+    {
+      icon: Lock,
+      title: "Never uploaded",
+      text: "Your file is read by your browser and analysed in a local Web Worker. There is no backend.",
+    },
+    {
+      icon: WifiOff,
+      title: "Enforced by browser CSP",
+      text: "A strict Content-Security-Policy blocks outbound network requests to other origins.",
+    },
+    {
+      icon: Github,
+      title: "Open source & ephemeral",
+      text: "No analytics, no cookies, no accounts. Close the tab and every message is discarded.",
+    },
   ];
   return (
-    <section id="privacy" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <h2 className="text-3xl font-semibold tracking-tight">Private by architecture.</h2>
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
-        {points.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="flex gap-4">
-            <Icon className="text-primary mt-0.5 size-5 shrink-0" />
-            <div>
-              <h3 className="font-semibold">{title}</h3>
-              <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{text}</p>
-            </div>
+    <section id="privacy" className="border-t">
+      <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-muted-foreground font-mono text-[11px] tracking-[0.12em] uppercase">Privacy</p>
+            <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.02em] sm:text-4xl">
+              Private by architecture.
+            </h2>
           </div>
-        ))}
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
+          >
+            Inspect source on GitHub
+            <ArrowUpRight className="size-4" />
+          </a>
+        </div>
+        <div className="mt-8 grid gap-6 sm:mt-10 md:grid-cols-3">
+          {points.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="space-y-2 border-t pt-4">
+              <Icon className="text-primary size-4" />
+              <h3 className="text-[15px] font-medium">{title}</h3>
+              <p className="text-muted-foreground text-[13px] leading-relaxed sm:text-sm">{text}</p>
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="text-primary mt-8 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+        >
+          Analyse a chat <ArrowRight className="size-4" />
+        </button>
       </div>
-      <a href="#" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="text-primary mt-10 inline-flex items-center gap-1.5 text-sm font-medium hover:underline">
-        Analyse a chat <ArrowRight className="size-4" />
-      </a>
     </section>
   );
 }

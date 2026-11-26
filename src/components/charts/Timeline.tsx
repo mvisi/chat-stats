@@ -23,14 +23,13 @@ import { ChartTooltip, EmptyState, Legend } from "./primitives";
 export type Granularity = "day" | "week" | "month";
 
 const AXIS = { axisLine: false, tickLine: false, tick: { fontSize: 11 } } as const;
-// Avoids Recharts' "width(-1)" warning on the first, pre-measure render.
 const INITIAL = { width: 600, height: 240 };
 const MAX_SERIES = 7;
 
 function periodStart(date: Date, granularity: Granularity) {
   if (granularity === "month") return new Date(date.getFullYear(), date.getMonth(), 1);
   if (granularity === "week") {
-    const offset = (date.getDay() + 6) % 7; // Monday-based weeks
+    const offset = (date.getDay() + 6) % 7;
     return new Date(date.getFullYear(), date.getMonth(), date.getDate() - offset);
   }
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -52,13 +51,11 @@ export function TimelineChart({
   people,
   granularity,
   byPerson,
-  height = 300,
 }: {
   daily: DailyBucket[];
   people: string[];
   granularity: Granularity;
   byPerson: boolean;
-  height?: number;
 }) {
   const colorFor = usePersonColor();
   const series = useMemo(() => {
@@ -84,7 +81,6 @@ export function TimelineChart({
     }
     const rows: Record<string, number>[] = [];
     const end = parseDayKey(daily.at(-1)!.key).getTime();
-    // Every series gets an explicit 0 so quiet periods don't break the areas.
     const zeros = Object.fromEntries(series.map((_, index) => [index >= MAX_SERIES ? "s_others" : `s_${index}`, 0]));
     for (let cursor = periodStart(parseDayKey(daily[0].key), granularity); cursor.getTime() <= end; cursor = nextPeriod(cursor, granularity)) {
       rows.push({ ts: cursor.getTime(), total: 0, ...zeros, ...buckets.get(dayKey(cursor)) });
@@ -102,9 +98,9 @@ export function TimelineChart({
 
   return (
     <div className="space-y-4">
-      <div style={{ height }} className="-ml-2">
+      <div className="-ml-2 h-[220px] sm:h-[290px]">
         <ResponsiveContainer width="100%" height="100%" initialDimension={INITIAL}>
-          <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <AreaChart data={data} margin={{ top: 8, right: 6, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} />
             <XAxis
               dataKey="ts"
@@ -112,10 +108,10 @@ export function TimelineChart({
               scale="time"
               domain={["dataMin", "dataMax"]}
               tickFormatter={(ts: number) => formatMonth(ts)}
-              minTickGap={40}
+              minTickGap={44}
               {...AXIS}
             />
-            <YAxis width={52} tickFormatter={formatCompact} allowDecimals={false} {...AXIS} />
+            <YAxis width={38} tickFormatter={formatCompact} allowDecimals={false} {...AXIS} />
             <Tooltip
               cursor={{ stroke: "var(--axis)", strokeWidth: 1 }}
               content={<ChartTooltip personSeries={byPerson} labelFormatter={(ts) => formatPeriod(Number(ts), granularity)} />}
@@ -143,7 +139,7 @@ export function TimelineChart({
                 stroke="var(--primary)"
                 strokeWidth={2}
                 fill="var(--primary)"
-                fillOpacity={0.12}
+                fillOpacity={0.1}
                 activeDot={{ r: 4, stroke: "var(--card)", strokeWidth: 2 }}
                 isAnimationActive={false}
               />
@@ -158,24 +154,22 @@ export function TimelineChart({
 
 export function ColumnChart({
   data,
-  height = 220,
   highlightMax = true,
   valueSuffix = "messages",
 }: {
   data: { label: string; value: number; tooltip?: string }[];
-  height?: number;
   highlightMax?: boolean;
   valueSuffix?: string;
 }) {
   const max = Math.max(...data.map((entry) => entry.value));
   if (max <= 0) return <EmptyState>No messages in this range.</EmptyState>;
   return (
-    <div style={{ height }} className="-ml-2">
+    <div className="-ml-2 h-[190px] sm:h-[220px]">
       <ResponsiveContainer width="100%" height="100%" initialDimension={INITIAL}>
         <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 0 }}>
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="label" interval={data.length > 12 ? 2 : 0} {...AXIS} />
-          <YAxis width={52} tickFormatter={formatCompact} allowDecimals={false} {...AXIS} />
+          <XAxis dataKey="label" interval={data.length > 12 ? 3 : 0} {...AXIS} />
+          <YAxis width={38} tickFormatter={formatCompact} allowDecimals={false} {...AXIS} />
           <Tooltip
             cursor={{ fill: "var(--secondary)" }}
             content={
@@ -185,9 +179,9 @@ export function ColumnChart({
               />
             }
           />
-          <Bar dataKey="value" name="Messages" radius={[4, 4, 0, 0]} maxBarSize={24} isAnimationActive={false}>
+          <Bar dataKey="value" name="Messages" radius={[3, 3, 0, 0]} maxBarSize={24} isAnimationActive={false}>
             {data.map((entry) => (
-              <Cell key={entry.label} fill="var(--primary)" fillOpacity={highlightMax && entry.value !== max ? 0.55 : 1} />
+              <Cell key={entry.label} fill="var(--primary)" fillOpacity={highlightMax && entry.value !== max ? 0.45 : 1} />
             ))}
           </Bar>
         </BarChart>
@@ -217,22 +211,28 @@ export function termColor(index: number) {
 export function TrendChart({
   months,
   terms,
-  height = 280,
 }: {
   months: { ts: number; counts: number[] }[];
   terms: string[];
-  height?: number;
 }) {
   const data = months.map((month) => ({ ts: month.ts, ...Object.fromEntries(month.counts.map((count, index) => [`t${index}`, count])) }));
   if (data.length === 0) return <EmptyState>No mentions in this range.</EmptyState>;
   return (
     <div className="space-y-4">
-      <div style={{ height }} className="-ml-2">
+      <div className="-ml-2 h-[220px] sm:h-[270px]">
         <ResponsiveContainer width="100%" height="100%" initialDimension={INITIAL}>
-          <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <LineChart data={data} margin={{ top: 8, right: 6, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} />
-            <XAxis dataKey="ts" type="number" scale="time" domain={["dataMin", "dataMax"]} tickFormatter={(ts: number) => formatMonth(ts)} minTickGap={40} {...AXIS} />
-            <YAxis width={48} tickFormatter={formatCompact} allowDecimals={false} {...AXIS} />
+            <XAxis
+              dataKey="ts"
+              type="number"
+              scale="time"
+              domain={["dataMin", "dataMax"]}
+              tickFormatter={(ts: number) => formatMonth(ts)}
+              minTickGap={44}
+              {...AXIS}
+            />
+            <YAxis width={36} tickFormatter={formatCompact} allowDecimals={false} {...AXIS} />
             <Tooltip
               cursor={{ stroke: "var(--axis)", strokeWidth: 1 }}
               content={<ChartTooltip valueSuffix="mentions" labelFormatter={(ts) => formatMonth(Number(ts))} />}
@@ -258,19 +258,21 @@ export function TrendChart({
   );
 }
 
-export function MiniMonthly({ monthly, height = 120 }: { monthly: { ts: number; count: number }[]; height?: number }) {
+export function MiniMonthly({ monthly, height = 110 }: { monthly: { ts: number; count: number }[]; height?: number }) {
   if (monthly.length === 0) return null;
   return (
     <div style={{ height }} className="-ml-2">
       <ResponsiveContainer width="100%" height="100%" initialDimension={INITIAL}>
         <BarChart data={monthly} margin={{ top: 4, right: 4, bottom: 0, left: 0 }}>
-          <XAxis dataKey="ts" tickFormatter={(ts: number) => formatMonth(ts)} minTickGap={40} {...AXIS} />
-          <YAxis width={40} tickFormatter={formatCompact} allowDecimals={false} {...AXIS} />
-          <Tooltip cursor={{ fill: "var(--secondary)" }} content={<ChartTooltip valueSuffix="mentions" labelFormatter={(ts) => formatMonth(Number(ts))} />} />
-          <Bar dataKey="count" name="Mentions" fill="var(--primary)" radius={[3, 3, 0, 0]} maxBarSize={24} isAnimationActive={false} />
+          <XAxis dataKey="ts" tickFormatter={(ts: number) => formatMonth(ts)} minTickGap={44} {...AXIS} />
+          <YAxis width={34} tickFormatter={formatCompact} allowDecimals={false} {...AXIS} />
+          <Tooltip
+            cursor={{ fill: "var(--secondary)" }}
+            content={<ChartTooltip valueSuffix="mentions" labelFormatter={(ts) => formatMonth(Number(ts))} />}
+          />
+          <Bar dataKey="count" name="Mentions" fill="var(--primary)" radius={[2, 2, 0, 0]} maxBarSize={24} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>
   );
 }
-

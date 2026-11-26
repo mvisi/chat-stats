@@ -26,7 +26,7 @@ export function HeatLegend({ className, low = "Less", high = "More" }: { classNa
     <div className={cn("text-muted-foreground flex items-center gap-1.5 text-xs", className)} aria-hidden>
       <span>{low}</span>
       {[0, 1, 2, 3, 4].map((level) => (
-        <span key={level} className="size-3 rounded-[3px]" style={{ background: heatColor(level) }} />
+        <span key={level} className="size-3 rounded-[2px]" style={{ background: heatColor(level) }} />
       ))}
       <span>{high}</span>
     </div>
@@ -36,23 +36,36 @@ export function HeatLegend({ className, low = "Less", high = "More" }: { classNa
 interface TipState {
   x: number;
   y: number;
+  align: "left" | "center" | "right";
   content: React.ReactNode;
 }
 
 /**
- * A lightweight hover tooltip for HTML/SVG charts. Attach `bind(content)` to
- * any element inside the container; the tip is positioned above it.
+ * Lightweight hover & tap tooltip for HTML/SVG charts. Clamps horizontal
+ * alignment near container edges so tooltips never clip off mobile viewports.
  */
 export function useHoverTip() {
   const [container, attach] = useState<HTMLDivElement | null>(null);
   const [tip, setTip] = useState<TipState | null>(null);
 
-  const show = useCallback((target: Element, content: React.ReactNode) => {
-    if (!container) return;
-    const box = container.getBoundingClientRect();
-    const rect = target.getBoundingClientRect();
-    setTip({ x: rect.left - box.left + rect.width / 2 + container.scrollLeft, y: rect.top - box.top + container.scrollTop, content });
-  }, [container]);
+  const show = useCallback(
+    (target: Element, content: React.ReactNode) => {
+      if (!container) return;
+      const box = container.getBoundingClientRect();
+      const rect = target.getBoundingClientRect();
+      const rawX = rect.left - box.left + rect.width / 2;
+      const align: TipState["align"] = rawX < 96 ? "left" : box.width - rawX < 96 ? "right" : "center";
+      const x =
+        align === "left"
+          ? Math.max(4, rect.left - box.left) + container.scrollLeft
+          : align === "right"
+            ? Math.min(box.width - 4, rect.right - box.left) + container.scrollLeft
+            : rawX + container.scrollLeft;
+      const y = rect.top - box.top + container.scrollTop;
+      setTip({ x, y, align, content });
+    },
+    [container],
+  );
 
   const bind = useCallback(
     (content: React.ReactNode) => ({
@@ -67,8 +80,12 @@ export function useHoverTip() {
   const node = tip ? (
     <div
       role="tooltip"
-      className="bg-foreground text-background pointer-events-none absolute z-20 w-max max-w-60 -translate-x-1/2 -translate-y-full rounded-lg px-2.5 py-1.5 text-xs shadow-lg"
-      style={{ left: tip.x, top: tip.y - 6 }}
+      className={cn(
+        "bg-foreground text-background pointer-events-none absolute z-20 w-max max-w-[min(14rem,calc(100vw-2rem))] -translate-y-full rounded-lg px-2.5 py-1.5 text-xs shadow-md",
+        tip.align === "center" && "-translate-x-1/2",
+        tip.align === "right" && "-translate-x-full",
+      )}
+      style={{ left: tip.x, top: Math.max(28, tip.y - 6) }}
     >
       {tip.content}
     </div>
@@ -99,24 +116,24 @@ export function ChartTooltip({
   const total = rows.reduce((sum, entry) => sum + (entry.value ?? 0), 0);
 
   return (
-    <div className="bg-card min-w-40 rounded-xl border p-3 text-xs shadow-xl">
-      <p className="mb-2 font-semibold">{labelFormatter && label !== undefined ? labelFormatter(label) : label}</p>
+    <div className="bg-card max-w-[min(15rem,calc(100vw-2rem))] min-w-36 rounded-lg border p-2.5 text-xs shadow-md">
+      <p className="mb-1.5 font-medium">{labelFormatter && label !== undefined ? labelFormatter(label) : label}</p>
       {rows.length > 1 ? (
         <ul className="space-y-1">
           {rows.slice(0, 9).map((entry) => (
-            <li key={String(entry.dataKey ?? entry.name)} className="flex items-center justify-between gap-4">
+            <li key={String(entry.dataKey ?? entry.name)} className="flex items-center justify-between gap-3">
               {personSeries ? (
                 <PersonLabel name={String(entry.name)} />
               ) : (
-                <span className="flex items-center gap-2">
-                  <span className="size-2.5 rounded-full" style={{ background: entry.color }} />
-                  {entry.name}
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <span className="size-2 shrink-0 rounded-full" style={{ background: entry.color }} />
+                  <span className="truncate">{entry.name}</span>
                 </span>
               )}
-              <span className="tabular font-medium">{formatInteger(entry.value ?? 0)}</span>
+              <span className="tabular shrink-0 font-medium">{formatInteger(entry.value ?? 0)}</span>
             </li>
           ))}
-          <li className="text-muted-foreground flex justify-between gap-4 border-t pt-1">
+          <li className="text-muted-foreground flex justify-between gap-3 border-t pt-1">
             <span>Total</span>
             <span className="tabular">{formatInteger(total)}</span>
           </li>
@@ -132,7 +149,12 @@ export function ChartTooltip({
 
 export function EmptyState({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("text-muted-foreground bg-inset flex min-h-32 items-center justify-center rounded-xl px-6 py-8 text-center text-sm", className)}>
+    <div
+      className={cn(
+        "text-muted-foreground bg-inset flex min-h-28 items-center justify-center rounded-lg px-5 py-7 text-center text-sm",
+        className,
+      )}
+    >
       {children}
     </div>
   );
@@ -143,7 +165,7 @@ export function Legend({ items, className }: { items: { key: string; label: Reac
     <ul className={cn("text-muted-foreground flex flex-wrap gap-x-4 gap-y-1.5 text-xs", className)}>
       {items.map((item) => (
         <li key={item.key} className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full" style={{ background: item.color }} aria-hidden />
+          <span className="size-2 rounded-full" style={{ background: item.color }} aria-hidden />
           <span className="text-foreground">{item.label}</span>
         </li>
       ))}

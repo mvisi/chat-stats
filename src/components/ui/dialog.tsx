@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-/** Thin wrapper over the native <dialog>: focus trapping and Esc for free. */
+/** Thin wrapper over the native <dialog>: bottom sheet on mobile, centered modal on desktop. */
 export function Dialog({
   open,
   onClose,
@@ -52,8 +52,10 @@ export function Dialog({
         if (event.target === ref.current) onClose();
       }}
       className={cn(
-        "text-foreground m-auto max-h-[min(92dvh,900px)] w-[min(100vw-1.5rem,40rem)] overflow-hidden p-0 backdrop:bg-black/50",
-        bare ? "bg-transparent" : "bg-card rounded-2xl border shadow-2xl",
+        "text-foreground overflow-hidden p-0 backdrop:bg-black/55",
+        bare
+          ? "m-auto max-h-[100dvh] w-full bg-transparent"
+          : "bg-card animate-sheet mx-auto mt-auto mb-0 max-h-[90dvh] w-full max-w-none rounded-t-2xl border-t sm:m-auto sm:max-h-[min(88dvh,860px)] sm:w-[min(100vw-2rem,42rem)] sm:rounded-2xl sm:border",
         className,
       )}
     >
@@ -61,22 +63,25 @@ export function Dialog({
         bare ? (
           children
         ) : (
-          <div className="flex max-h-[min(92dvh,900px)] flex-col">
-            <div className="flex items-start justify-between gap-4 border-b px-5 py-4">
+          <div className="flex max-h-[90dvh] flex-col sm:max-h-[min(88dvh,860px)]">
+            <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden>
+              <span className="bg-border-strong h-1 w-9 rounded-full" />
+            </div>
+            <div className="flex items-start justify-between gap-4 border-b px-4 py-3.5 sm:px-6 sm:py-4">
               <div className="min-w-0">
-                {title ? <h2 className="text-base font-semibold tracking-tight">{title}</h2> : null}
-                {description ? <p className="text-muted-foreground mt-0.5 text-sm">{description}</p> : null}
+                {title ? <h2 className="text-[15px] font-medium tracking-[-0.01em]">{title}</h2> : null}
+                {description ? <p className="text-muted-foreground mt-0.5 text-[13px]">{description}</p> : null}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="text-muted-foreground hover:bg-secondary hover:text-foreground -mr-1 rounded-full p-1.5"
+                className="text-muted-foreground hover:bg-secondary hover:text-foreground -mt-1 -mr-1.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg"
               >
                 <X className="size-4" />
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-safe">{children}</div>
           </div>
         )
       ) : null}

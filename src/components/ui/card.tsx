@@ -5,7 +5,7 @@ export function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
-      className={cn("bg-card text-card-foreground rounded-2xl border shadow-[0_1px_2px_rgb(0_0_0/0.04)]", className)}
+      className={cn("bg-card text-card-foreground rounded-xl border", className)}
       {...props}
     />
   );
@@ -23,16 +23,16 @@ export function CardHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-wrap items-start justify-between gap-3 px-5 pt-5 sm:px-6", className)}>
-      <div className="min-w-0 space-y-1">
-        <h3 className="text-[15px] font-semibold tracking-tight">{title}</h3>
-        {description ? <p className="text-muted-foreground text-pretty text-sm">{description}</p> : null}
+    <div className={cn("flex flex-col gap-3 px-4 pt-4 sm:flex-row sm:items-start sm:justify-between sm:px-6 sm:pt-5", className)}>
+      <div className="min-w-0 space-y-0.5">
+        <h3 className="text-[15px] font-medium tracking-[-0.01em]">{title}</h3>
+        {description ? <p className="text-muted-foreground text-pretty text-[13px] leading-relaxed">{description}</p> : null}
       </div>
-      {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
+      {action ? <div className="flex flex-wrap items-center gap-2 sm:shrink-0">{action}</div> : null}
     </div>
   );
 }
 
 export function CardBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("px-5 pt-4 pb-5 sm:px-6", className)} {...props} />;
+  return <div className={cn("px-4 pt-3.5 pb-4 sm:px-6 sm:pt-4 sm:pb-6", className)} {...props} />;
 }

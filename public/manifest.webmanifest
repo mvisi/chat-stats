@@ -1,0 +1,11 @@
+{
+  "name": "Chat Stats",
+  "short_name": "Chat Stats",
+  "description": "Private, on-device analytics for WhatsApp and Telegram chats.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b7d52",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

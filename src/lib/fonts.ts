@@ -1,17 +1,21 @@
-import { Roboto, Roboto_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 
-export const roboto = Roboto({
-  variable: "--font-roboto",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+export const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-export const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
+export const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["400", "700"],
   display: "swap",
 });
 
-export default roboto;
+export const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});

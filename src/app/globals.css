@@ -4,10 +4,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif,
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -80,80 +80,80 @@
 
 :root {
   color-scheme: light;
-  /* Warm alabaster paper & deep charcoal ink */
-  --background: #faf9f5;
+  /* Crisp neutral studio ground & messaging emerald accent */
+  --background: #f7f8f9;
   --card: #ffffff;
-  --inset: #f2f0e8;
-  --foreground: #141413;
-  --muted-foreground: #66655f;
-  --primary: #c96442;
+  --inset: #eef1f4;
+  --foreground: #0f1419;
+  --muted-foreground: #5b6572;
+  --primary: #0e7c5b;
   --primary-foreground: #ffffff;
-  --primary-soft: #f6eae4;
-  --secondary: #eceae2;
-  --muted: #eceae2;
-  --destructive: #b83b32;
-  --border: rgba(20, 20, 19, 0.09);
-  --border-strong: rgba(20, 20, 19, 0.18);
-  --grid: #e8e5dc;
-  --axis: #c9c6bc;
+  --primary-soft: #e7f4ef;
+  --secondary: #eceff2;
+  --muted: #eceff2;
+  --destructive: #c83737;
+  --border: rgba(15, 20, 25, 0.09);
+  --border-strong: rgba(15, 20, 25, 0.17);
+  --grid: #e4e8ed;
+  --axis: #c2c9d2;
 
-  /* Editorial categorical slots — muted, balanced, CVD-safe. */
-  --series-1: #c96442;
-  --series-2: #3d6b99;
-  --series-3: #3e7b67;
-  --series-4: #c9922b;
-  --series-5: #8e5b88;
-  --series-6: #5e7a4b;
-  --series-7: #5661b3;
-  --series-8: #b84a52;
-  --series-other: #9e9c94;
-  --on-series-4: #141413;
+  /* Crisp data-journalism categorical slots — balanced & CVD-safe. */
+  --series-1: #0e7c5b;
+  --series-2: #2563eb;
+  --series-3: #d97706;
+  --series-4: #eab308;
+  --series-5: #7c3aed;
+  --series-6: #0891b2;
+  --series-7: #db2777;
+  --series-8: #dc2626;
+  --series-other: #94a3b8;
+  --on-series-4: #0f1419;
 
-  /* Monochrome terracotta sequential ramp for heatmaps. */
-  --heat-0: #eceae2;
-  --heat-1: #efd5c8;
-  --heat-2: #e1a78e;
-  --heat-3: #cf7a59;
-  --heat-4: #a34728;
+  /* Monochrome emerald sequential ramp for heatmaps. */
+  --heat-0: #eceff2;
+  --heat-1: #cbead9;
+  --heat-2: #7ac9a8;
+  --heat-3: #279b74;
+  --heat-4: #0b6146;
   --heat-ink: #ffffff;
 }
 
 .dark {
   color-scheme: dark;
-  /* Deep warm charcoal & alabaster ink */
-  --background: #141413;
-  --card: #1c1b19;
-  --inset: #242320;
-  --foreground: #f0eee6;
-  --muted-foreground: #9b9990;
-  --primary: #da7756;
-  --primary-foreground: #141413;
-  --primary-soft: #2d201b;
-  --secondary: #272623;
-  --muted: #272623;
-  --destructive: #e06c65;
-  --border: rgba(240, 238, 230, 0.09);
-  --border-strong: rgba(240, 238, 230, 0.18);
-  --grid: #2a2926;
-  --axis: #484640;
+  /* Deep obsidian slate & luminous emerald accent */
+  --background: #0c0f12;
+  --card: #14191f;
+  --inset: #1b222a;
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a0b0;
+  --primary: #2cc894;
+  --primary-foreground: #061a13;
+  --primary-soft: #102820;
+  --secondary: #1f2730;
+  --muted: #1f2730;
+  --destructive: #f06464;
+  --border: rgba(241, 245, 249, 0.09);
+  --border-strong: rgba(241, 245, 249, 0.17);
+  --grid: #222a34;
+  --axis: #3d4856;
 
-  --series-1: #da7756;
-  --series-2: #6699cc;
-  --series-3: #5ca88e;
-  --series-4: #dfad4b;
-  --series-5: #b984b2;
-  --series-6: #84a86b;
-  --series-7: #8a94df;
-  --series-8: #dc767d;
-  --series-other: #6d6b64;
-  --on-series-4: #141413;
+  --series-1: #2cc894;
+  --series-2: #4b8bf5;
+  --series-3: #f09a36;
+  --series-4: #f0c63a;
+  --series-5: #9d7af2;
+  --series-6: #22c7df;
+  --series-7: #ec6a9f;
+  --series-8: #f06464;
+  --series-other: #64748b;
+  --on-series-4: #0c0f12;
 
-  --heat-0: #242320;
-  --heat-1: #3e261e;
-  --heat-2: #6b3929;
-  --heat-3: #a85438;
-  --heat-4: #da7756;
-  --heat-ink: #141413;
+  --heat-0: #1b222a;
+  --heat-1: #113328;
+  --heat-2: #175f47;
+  --heat-3: #1f946e;
+  --heat-4: #2cc894;
+  --heat-ink: #061a13;
 }
 
 @layer base {
@@ -169,12 +169,12 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: clip;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 26%, transparent);
+    background: color-mix(in oklab, var(--primary) 24%, transparent);
   }
 
   button:not(:disabled),
@@ -188,7 +188,7 @@
   }
 
   dialog::backdrop {
-    background: rgb(20 20 19 / 0.56);
+    background: rgb(12 15 18 / 0.58);
     backdrop-filter: blur(2px);
   }
 }

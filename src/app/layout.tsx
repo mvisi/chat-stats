@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { geist, geistMono, instrumentSerif } from "@/lib/fonts";
+import { inter, jetbrainsMono, plusJakarta } from "@/lib/fonts";
 
 const basePath = process.env.NODE_ENV === "production" ? "/chat-stats" : "";
 const isProduction = process.env.NODE_ENV === "production";
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#141413" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0f12" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -54,7 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {isProduction ? <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} /> : null}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
+      <body className={`${inter.variable} ${jetbrainsMono.variable} ${plusJakarta.variable}`}>
         {children}
       </body>
     </html>

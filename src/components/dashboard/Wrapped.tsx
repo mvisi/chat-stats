@@ -34,67 +34,67 @@ interface SlideTheme {
 /** Flat editorial poster palettes — zero gradients. */
 const THEMES: Record<string, SlideTheme> = {
   charcoal: {
-    bg: "#141413",
-    ink: "#f0eee6",
-    muted: "rgba(240, 238, 230, 0.65)",
-    surface: "rgba(240, 238, 230, 0.08)",
-    border: "rgba(240, 238, 230, 0.14)",
-    accent: "#da7756",
-    track: "rgba(240, 238, 230, 0.24)",
+    bg: "#0c0f12",
+    ink: "#f1f5f9",
+    muted: "rgba(241, 245, 249, 0.64)",
+    surface: "rgba(241, 245, 249, 0.08)",
+    border: "rgba(241, 245, 249, 0.14)",
+    accent: "#2cc894",
+    track: "rgba(241, 245, 249, 0.22)",
   },
   terracotta: {
-    bg: "#b85332",
-    ink: "#faf9f5",
-    muted: "rgba(250, 249, 245, 0.78)",
-    surface: "rgba(250, 249, 245, 0.12)",
-    border: "rgba(250, 249, 245, 0.2)",
-    accent: "#faf9f5",
-    track: "rgba(250, 249, 245, 0.28)",
+    bg: "#0e7c5b",
+    ink: "#ffffff",
+    muted: "rgba(255, 255, 255, 0.78)",
+    surface: "rgba(255, 255, 255, 0.12)",
+    border: "rgba(255, 255, 255, 0.22)",
+    accent: "#ffffff",
+    track: "rgba(255, 255, 255, 0.28)",
   },
   ivory: {
-    bg: "#f4f1ea",
-    ink: "#141413",
-    muted: "rgba(20, 20, 19, 0.62)",
-    surface: "rgba(20, 20, 19, 0.05)",
-    border: "rgba(20, 20, 19, 0.12)",
-    accent: "#c96442",
-    track: "rgba(20, 20, 19, 0.18)",
+    bg: "#f4f6f8",
+    ink: "#0f1419",
+    muted: "rgba(15, 20, 25, 0.6)",
+    surface: "rgba(15, 20, 25, 0.05)",
+    border: "rgba(15, 20, 25, 0.12)",
+    accent: "#0e7c5b",
+    track: "rgba(15, 20, 25, 0.18)",
   },
   forest: {
-    bg: "#1e3026",
-    ink: "#f0eee6",
-    muted: "rgba(240, 238, 230, 0.7)",
-    surface: "rgba(240, 238, 230, 0.09)",
-    border: "rgba(240, 238, 230, 0.15)",
-    accent: "#9ac5ab",
-    track: "rgba(240, 238, 230, 0.25)",
+    bg: "#102e2c",
+    ink: "#ecfdf5",
+    muted: "rgba(236, 253, 245, 0.7)",
+    surface: "rgba(236, 253, 245, 0.09)",
+    border: "rgba(236, 253, 245, 0.16)",
+    accent: "#4adeb2",
+    track: "rgba(236, 253, 245, 0.24)",
   },
   slate: {
-    bg: "#1e2936",
-    ink: "#f0eee6",
-    muted: "rgba(240, 238, 230, 0.7)",
-    surface: "rgba(240, 238, 230, 0.09)",
-    border: "rgba(240, 238, 230, 0.15)",
-    accent: "#9ab8d9",
-    track: "rgba(240, 238, 230, 0.25)",
+    bg: "#132238",
+    ink: "#f1f5f9",
+    muted: "rgba(241, 245, 249, 0.7)",
+    surface: "rgba(241, 245, 249, 0.09)",
+    border: "rgba(241, 245, 249, 0.16)",
+    accent: "#60a5fa",
+    track: "rgba(241, 245, 249, 0.24)",
   },
   plum: {
-    bg: "#34202d",
-    ink: "#f5efef",
-    muted: "rgba(245, 239, 239, 0.7)",
-    surface: "rgba(245, 239, 239, 0.09)",
-    border: "rgba(245, 239, 239, 0.16)",
-    accent: "#e0afc7",
-    track: "rgba(245, 239, 239, 0.25)",
+    bg: "#1e3a8a",
+    ink: "#f8fafc",
+    muted: "rgba(248, 250, 252, 0.74)",
+    surface: "rgba(248, 250, 252, 0.1)",
+    border: "rgba(248, 250, 252, 0.18)",
+    accent: "#93c5fd",
+    track: "rgba(248, 250, 252, 0.26)",
   },
   ochre: {
-    bg: "#302415",
-    ink: "#f5f0e6",
-    muted: "rgba(245, 240, 230, 0.72)",
-    surface: "rgba(245, 240, 230, 0.09)",
-    border: "rgba(245, 240, 230, 0.16)",
-    accent: "#e4bc6e",
-    track: "rgba(245, 240, 230, 0.25)",
+    bg: "#1b2430",
+    ink: "#f8fafc",
+    muted: "rgba(248, 250, 252, 0.7)",
+    surface: "rgba(248, 250, 252, 0.09)",
+    border: "rgba(248, 250, 252, 0.16)",
+    accent: "#facc15",
+    track: "rgba(248, 250, 252, 0.24)",
   },
 };
 
@@ -165,7 +165,7 @@ function buildSlides(stats: ChatStats): Slide[] {
         </Stagger>
         <div>
           <Stagger active={active} delay={100}>
-            <h2 className="font-display text-[clamp(2.5rem,10vw,4rem)] leading-[0.98] font-normal tracking-[-0.02em] text-balance break-words">
+            <h2 className="font-display text-[clamp(2.25rem,9vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-balance break-words">
               {stats.title}
             </h2>
           </Stagger>
@@ -198,7 +198,7 @@ function buildSlides(stats: ChatStats): Slide[] {
         <CountUp
           value={totals.messages}
           active={active}
-          className="font-display mt-3 block text-[clamp(3.25rem,14vw,5.25rem)] leading-none font-normal tracking-[-0.03em]"
+          className="font-display mt-3 block text-[clamp(3rem,13vw,4.75rem)] leading-none font-bold tracking-[-0.04em]"
         />
         <p className="mt-1.5 text-xl font-medium">messages</p>
         <Stagger active={active} delay={550}>
@@ -234,7 +234,7 @@ function buildSlides(stats: ChatStats): Slide[] {
               <div className="mt-6 flex items-center gap-3.5">
                 <Avatar name={top.name} size="lg" className="ring-white/30" />
                 <div className="min-w-0">
-                  <p className="font-display truncate text-3xl leading-tight font-normal">{top.name}</p>
+                  <p className="font-display truncate text-2xl leading-tight font-semibold tracking-[-0.025em]">{top.name}</p>
                   <p className="text-sm" style={{ color: theme.muted }}>
                     {formatPercent(top.share)} of all messages
                   </p>
@@ -278,15 +278,17 @@ function buildSlides(stats: ChatStats): Slide[] {
         <div className="flex h-full flex-col justify-center">
           <Kicker color={theme.accent}>Busiest day ever</Kicker>
           <Stagger active={active} delay={120}>
-            <p className="font-display mt-4 text-[clamp(2.5rem,11vw,3.75rem)] leading-[1.02]">
+            <p className="font-display mt-4 text-[clamp(2.25rem,10vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.03em]">
               {weekdayName(new Date(peak.ts).getDay())},
             </p>
-            <p className="font-display text-[clamp(2.5rem,11vw,3.75rem)] leading-[1.02] italic">{formatDate(peak.ts)}</p>
+            <p className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.03em]" style={{ color: theme.accent }}>
+              {formatDate(peak.ts)}
+            </p>
           </Stagger>
           <Stagger active={active} delay={380}>
             <div className="mt-8 border-t pt-5" style={{ borderColor: theme.border }}>
               <p className="text-2xl">
-                <CountUp value={peak.count} active={active} className="font-medium" /> messages
+                <CountUp value={peak.count} active={active} className="font-semibold" /> messages
               </p>
               <p className="mt-1.5 text-base" style={{ color: theme.muted }}>
                 {formatDecimal(peak.count / Math.max(1, avgActiveDay))}× an average day.
@@ -308,7 +310,7 @@ function buildSlides(stats: ChatStats): Slide[] {
         <div>
           <Kicker color={theme.accent}>Peak activity</Kicker>
           <Stagger active={active} delay={120}>
-            <p className="font-display mt-3 text-[clamp(3.25rem,14vw,5.25rem)] leading-none">{formatHour(peakHour)}</p>
+            <p className="font-display mt-3 text-[clamp(3rem,13vw,4.75rem)] leading-none font-bold tracking-[-0.04em]">{formatHour(peakHour)}</p>
             <p className="mt-2 text-sm" style={{ color: theme.muted }}>
               {describePeakHour(peakHour)} is prime time.
             </p>
@@ -394,8 +396,8 @@ function buildSlides(stats: ChatStats): Slide[] {
                   0{index + 1}
                 </span>
                 <span
-                  className="font-display min-w-0 flex-1 truncate font-normal"
-                  style={{ fontSize: `clamp(1.25rem, ${2.3 - index * 0.18}rem, ${2.35 - index * 0.18}rem)` }}
+                  className="font-display min-w-0 flex-1 truncate font-semibold tracking-[-0.02em]"
+                  style={{ fontSize: `clamp(1.2rem, ${2.1 - index * 0.16}rem, ${2.15 - index * 0.16}rem)` }}
                 >
                   {word.word}
                 </span>
@@ -423,7 +425,7 @@ function buildSlides(stats: ChatStats): Slide[] {
               <Avatar name={duo.a} size="xl" />
               <Avatar name={duo.b} size="xl" />
             </div>
-            <p className="font-display mt-5 text-[clamp(2rem,8vw,2.75rem)] leading-tight text-balance">
+            <p className="font-display mt-5 text-[clamp(1.85rem,7.5vw,2.5rem)] leading-tight font-semibold tracking-[-0.03em] text-balance">
               {duo.a.split(" ")[0]} &amp; {duo.b.split(" ")[0]}
             </p>
           </Stagger>
@@ -504,7 +506,7 @@ function buildSlides(stats: ChatStats): Slide[] {
         <div className="flex h-full flex-col justify-center">
           <Kicker color={theme.accent}>The great silence</Kicker>
           <Stagger active={active} delay={120}>
-            <p className="font-display mt-3 text-[clamp(3rem,13vw,4.75rem)] leading-none">
+            <p className="font-display mt-3 text-[clamp(2.75rem,12vw,4.25rem)] leading-none font-bold tracking-[-0.04em]">
               {formatDuration(silence.ms)}
             </p>
             <p className="mt-3 text-base" style={{ color: theme.muted }}>
@@ -534,7 +536,7 @@ function buildSlides(stats: ChatStats): Slide[] {
             {formatDate(first)} – {formatDate(last)}
           </span>
         </div>
-        <h2 className="font-display mt-2.5 text-3xl leading-tight font-normal break-words sm:text-4xl">
+        <h2 className="font-display mt-2.5 text-2xl leading-tight font-semibold tracking-[-0.03em] break-words sm:text-3xl">
           {stats.title}
         </h2>
         <div className="mt-5 grid grid-cols-2 gap-2.5">
@@ -832,7 +834,7 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
           type="button"
           onClick={() => capture("download")}
           disabled={busy}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#faf9f5] px-4 text-sm font-medium text-[#141413] hover:opacity-90 disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-medium text-[#0f1419] hover:opacity-90 disabled:opacity-60"
         >
           {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
           Save slide

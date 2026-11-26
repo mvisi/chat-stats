@@ -297,7 +297,7 @@ function Profile({
           <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
             <Avatar name={person.name} size="lg" className="sm:size-14 sm:text-lg" />
             <div className="min-w-0">
-              <h2 className="font-display truncate text-2xl leading-tight font-normal sm:text-3xl">{person.name}</h2>
+              <h2 className="font-display truncate text-xl leading-tight font-semibold tracking-[-0.025em] sm:text-2xl">{person.name}</h2>
               <p className="text-muted-foreground mt-0.5 text-xs sm:text-sm">
                 {person.firstTs ? `${formatDate(person.firstTs)}` : ""}
                 {person.lastTs ? ` – ${formatDate(person.lastTs)}` : ""}

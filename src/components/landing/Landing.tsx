@@ -69,8 +69,8 @@ export default function Landing({
             <p className="text-muted-foreground font-mono text-[11px] tracking-[0.12em] uppercase">
               On-device analytics · Nothing uploaded
             </p>
-            <h1 className="font-display mt-4 text-[clamp(2.5rem,9vw,4.25rem)] leading-[1.02] font-normal tracking-[-0.02em] text-balance">
-              Your group chat, <span className="text-primary italic">decoded.</span>
+            <h1 className="font-display mt-4 text-[clamp(2.25rem,8vw,3.75rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-balance">
+              Your group chat, <span className="text-primary">decoded.</span>
             </h1>
             <p className="text-muted-foreground mt-4 max-w-lg text-[15px] leading-relaxed text-pretty sm:text-base">
               Open a WhatsApp or Telegram export to see who carries the conversation, who replies fastest,
@@ -267,7 +267,7 @@ function Features() {
     <section className="border-t">
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="max-w-xl">
-          <h2 className="font-display text-3xl font-normal tracking-[-0.02em] text-balance sm:text-4xl">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-balance sm:text-3xl">
             Everything your chat has been hiding.
           </h2>
           <p className="text-muted-foreground mt-2.5 text-[15px] leading-relaxed sm:text-base">
@@ -317,7 +317,7 @@ function HowToExport() {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           <div>
             <p className="text-muted-foreground font-mono text-[11px] tracking-[0.12em] uppercase">Export guide</p>
-            <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.02em] sm:text-4xl">
+            <h2 className="font-display mt-2 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
               How to export a chat
             </h2>
             <p className="text-muted-foreground mt-2.5 text-[15px] leading-relaxed">
@@ -377,7 +377,7 @@ function Privacy() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-muted-foreground font-mono text-[11px] tracking-[0.12em] uppercase">Privacy</p>
-            <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.02em] sm:text-4xl">
+            <h2 className="font-display mt-2 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
               Private by architecture.
             </h2>
           </div>

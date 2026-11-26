@@ -430,7 +430,7 @@ export default function Dashboard({
 export function SectionTitle({ title, description }: { title: string; description?: string }) {
   return (
     <div className="mt-8 mb-3.5 first:mt-0 sm:mt-10 sm:mb-4">
-      <h2 className="font-display text-2xl font-normal tracking-[-0.015em] sm:text-[1.65rem]">{title}</h2>
+      <h2 className="font-display text-xl font-semibold tracking-[-0.025em] sm:text-2xl">{title}</h2>
       {description ? <p className="text-muted-foreground mt-0.5 text-[13px] sm:text-sm">{description}</p> : null}
     </div>
   );

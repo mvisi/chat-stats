@@ -62,7 +62,7 @@ export default function OverviewSection() {
           <p className="text-muted-foreground font-mono text-[11px] tracking-[0.06em] uppercase">
             {stats.range.first ? formatDate(stats.range.first) : ""} → {stats.range.last ? formatDate(stats.range.last) : ""}
           </p>
-          <p className="font-display mt-2.5 max-w-4xl text-[1.65rem] leading-[1.15] font-normal tracking-[-0.015em] text-balance sm:text-[2.25rem]">
+          <p className="font-display mt-2.5 max-w-4xl text-[1.45rem] leading-[1.22] font-semibold tracking-[-0.03em] text-balance sm:text-[1.95rem]">
             {who} sent <span className="text-primary">{formatInteger(totals.messages)}</span> messages over {spanText} — about{" "}
             {formatInteger(Math.round(totals.messages / Math.max(1, totals.spanDays)))} a day
             {novels >= 0.5 ? (

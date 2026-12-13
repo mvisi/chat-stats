@@ -1,6 +1,15 @@
 "use client";
 
-import { CalendarDays, Flame, Hourglass, MessagesSquare, Play, Quote, TimerReset } from "lucide-react";
+import {
+  CalendarDays,
+  Flame,
+  Hourglass,
+  MessagesSquare,
+  Play,
+  Quote,
+  TimerReset,
+} from "lucide-react";
+import { Chorus } from "../../Chorus";
 import { useMemo } from "react";
 import type { ChatStats } from "@/lib/analysis/types";
 import {
@@ -49,7 +58,8 @@ function headline(stats: ChatStats) {
 }
 
 export default function OverviewSection() {
-  const { stats, openPerson, openReplay, openContext, focusDay } = useDashboard();
+  const { stats, openPerson, openReplay, openContext, focusDay } =
+    useDashboard();
   const { totals } = stats;
   const sparkline = useMemo(() => monthlyTotals(stats), [stats]);
   const { who, spanText } = headline(stats);
@@ -58,61 +68,114 @@ export default function OverviewSection() {
   return (
     <div>
       <Card className="overflow-hidden">
-        <div className="px-4 py-5 sm:px-7 sm:py-7">
-          <p className="text-muted-foreground font-mono text-[11px] tracking-[0.06em] uppercase">
-            {stats.range.first ? formatDate(stats.range.first) : ""} → {stats.range.last ? formatDate(stats.range.last) : ""}
-          </p>
-          <p className="font-display mt-2.5 max-w-4xl text-[1.45rem] leading-[1.22] font-semibold tracking-[-0.03em] text-balance sm:text-[1.95rem]">
-            {who} sent <span className="text-primary">{formatInteger(totals.messages)}</span> messages over {spanText} — about{" "}
-            {formatInteger(Math.round(totals.messages / Math.max(1, totals.spanDays)))} a day
-            {novels >= 0.5 ? (
-              <>, or {novels >= 1.5 ? `${formatDecimal(novels)} novels` : "half a novel"} worth of words</>
-            ) : null}
-            .
-          </p>
+        <div className="headline">
+          <div>
+            <p>
+              {stats.range.first ? formatDate(stats.range.first) : ""} →{" "}
+              {stats.range.last ? formatDate(stats.range.last) : ""}
+            </p>
+            <h2>
+              {formatInteger(totals.messages)}{" "}
+              <em>{totals.messages === 1 ? "message" : "messages"}</em>
+            </h2>
+            <div>
+              {who} · {spanText} ·{" "}
+              {formatInteger(
+                Math.round(totals.messages / Math.max(1, totals.spanDays)),
+              )}{" "}
+              per day
+              {novels >= 0.5 && (
+                <span className="hidden md:inline">
+                  {" "}
+                  · {formatDecimal(novels)} novels worth of words
+                </span>
+              )}
+            </div>
+          </div>
+          <Chorus compact />
         </div>
-        <div className="grid grid-cols-2 gap-px border-t bg-[var(--border)] sm:grid-cols-3 xl:grid-cols-6">
-          <Tile label="Messages" value={formatCompact(totals.messages)} sub={`${formatDecimal(totals.perActiveDay)} / active day`}>
+        <div className="metrics grid grid-cols-2 gap-px border-t bg-[var(--border)] sm:grid-cols-3 xl:grid-cols-6">
+          <Tile
+            label="Messages"
+            value={formatCompact(totals.messages)}
+            sub={`${formatDecimal(totals.perActiveDay)} / active day`}
+          >
             <Sparkline values={sparkline} className="mt-2" />
           </Tile>
-          <Tile label="Words" value={formatCompact(totals.words)} sub={`${formatCompact(totals.uniqueWords)} unique`} />
-          <Tile label="Media" value={formatCompact(totals.media)} sub={`${pluralize(totals.links, "link")} · ${pluralize(totals.polls, "poll")}`} />
+          <Tile
+            label="Words"
+            value={formatCompact(totals.words)}
+            sub={`${formatCompact(totals.uniqueWords)} unique`}
+          />
+          <Tile
+            label="Media"
+            value={formatCompact(totals.media)}
+            sub={`${pluralize(totals.links, "link")} · ${pluralize(totals.polls, "poll")}`}
+          />
           <Tile
             label="Active days"
             value={formatCompact(totals.activeDays)}
             sub={`${formatPercent(totals.activeDays / Math.max(1, totals.spanDays))} of ${formatCompact(totals.spanDays)}d`}
           />
-          <Tile label="Emoji" value={formatCompact(totals.emojis)} sub={`${formatInteger(totals.uniqueEmojis)} unique`} />
-          <Tile label="Conversations" value={formatCompact(stats.conversations.count)} sub={`${formatDecimal(stats.conversations.avgMessages)} msgs avg`} />
+          <Tile
+            label="Emoji"
+            value={formatCompact(totals.emojis)}
+            sub={`${formatInteger(totals.uniqueEmojis)} unique`}
+          />
+          <Tile
+            label="Conversations"
+            value={formatCompact(stats.conversations.count)}
+            sub={`${formatDecimal(stats.conversations.avgMessages)} msgs avg`}
+          />
         </div>
       </Card>
 
       <div className="mt-5 grid gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-[1.1fr_1fr]">
         <Card>
-          <CardHeader title="Share of voice" description="Who's doing the talking. Tap a name for their profile." />
+          <CardHeader
+            title="Share of voice"
+            description="Who's doing the talking. Tap a name for their profile."
+          />
           <CardBody>
             <ShareBar persons={stats.persons} onSelect={openPerson} />
           </CardBody>
         </Card>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="highlights grid grid-cols-2 gap-3 sm:gap-4">
           <Highlight
             icon={<CalendarDays />}
             label="Busiest day"
             value={stats.peakDay ? formatDate(stats.peakDay.ts) : "—"}
-            sub={stats.peakDay ? `${formatInteger(stats.peakDay.count)} messages` : ""}
-            action={stats.peakDay ? { label: "Zoom in", onClick: () => focusDay(stats.peakDay!.key) } : undefined}
+            sub={
+              stats.peakDay
+                ? `${formatInteger(stats.peakDay.count)} messages`
+                : ""
+            }
+            action={
+              stats.peakDay
+                ? {
+                    label: "Zoom in",
+                    onClick: () => focusDay(stats.peakDay!.key),
+                  }
+                : undefined
+            }
           />
           <Highlight
             icon={<Flame />}
             label="Longest streak"
             value={stats.streak ? pluralize(stats.streak.days, "day") : "—"}
-            sub={stats.streak ? `${formatDate(stats.streak.from)} – ${formatDate(stats.streak.to)}` : ""}
+            sub={
+              stats.streak
+                ? `${formatDate(stats.streak.from)} – ${formatDate(stats.streak.to)}`
+                : ""
+            }
           />
           <Highlight
             icon={<TimerReset />}
             label="Longest silence"
-            value={stats.silences[0] ? formatDuration(stats.silences[0].ms) : "—"}
+            value={
+              stats.silences[0] ? formatDuration(stats.silences[0].ms) : "—"
+            }
             sub={
               stats.silences[0]
                 ? `Broken by ${stats.silences[0].brokenBy ?? "someone"} on ${formatDate(stats.silences[0].to)}`
@@ -122,9 +185,23 @@ export default function OverviewSection() {
           <Highlight
             icon={<Hourglass />}
             label="Busiest 10 mins"
-            value={stats.burst ? `${formatInteger(stats.burst.count)} msgs` : "—"}
-            sub={stats.burst ? `${formatDate(stats.burst.start)}, ${formatTime(stats.burst.start)}` : "Not enough activity"}
-            action={stats.burst ? { label: "Replay", icon: <Play className="size-3.5" />, onClick: openReplay } : undefined}
+            value={
+              stats.burst ? `${formatInteger(stats.burst.count)} msgs` : "—"
+            }
+            sub={
+              stats.burst
+                ? `${formatDate(stats.burst.start)}, ${formatTime(stats.burst.start)}`
+                : "Not enough activity"
+            }
+            action={
+              stats.burst
+                ? {
+                    label: "Replay",
+                    icon: <Play className="size-3.5" />,
+                    onClick: openReplay,
+                  }
+                : undefined
+            }
           />
         </div>
       </div>
@@ -135,11 +212,19 @@ export default function OverviewSection() {
           description={`${formatInteger(totals.activeDays)} active days. Tap a day to zoom into it.`}
         />
         <CardBody>
-          <CalendarHeatmap daily={stats.daily} first={stats.range.first} last={stats.range.last} onSelectDay={focusDay} />
+          <CalendarHeatmap
+            daily={stats.daily}
+            first={stats.range.first}
+            last={stats.range.last}
+            onSelectDay={focusDay}
+          />
         </CardBody>
       </Card>
 
-      <SectionTitle title="Superlatives" description="Awarded from real behaviour across the chat." />
+      <SectionTitle
+        title="Superlatives"
+        description="Awarded from real behaviour across the chat."
+      />
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
         {stats.awards.map((award) => (
           <button
@@ -150,8 +235,12 @@ export default function OverviewSection() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[14px] font-medium tracking-[-0.01em]">{award.title}</p>
-                <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{award.blurb}</p>
+                <p className="text-[14px] font-medium tracking-[-0.01em]">
+                  {award.title}
+                </p>
+                <p className="text-muted-foreground mt-0.5 text-xs leading-snug">
+                  {award.blurb}
+                </p>
               </div>
               <span className="shrink-0 text-xl" aria-hidden>
                 {award.emoji}
@@ -161,7 +250,9 @@ export default function OverviewSection() {
               <Avatar name={award.winner} size="sm" />
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{award.winner}</p>
-                <p className="text-muted-foreground truncate text-xs">{award.detail}</p>
+                <p className="text-muted-foreground truncate text-xs">
+                  {award.detail}
+                </p>
               </div>
             </div>
           </button>
@@ -182,8 +273,12 @@ export default function OverviewSection() {
                 onClick={() => openContext(stats.firstMessage!.index)}
                 className="bg-inset hover:bg-secondary w-full rounded-xl rounded-tl-sm p-3.5 text-left transition-colors sm:p-4"
               >
-                <p className="text-muted-foreground text-xs font-medium">{stats.firstMessage.author}</p>
-                <p className="mt-1 line-clamp-4 text-sm leading-relaxed sm:text-[15px]">{stats.firstMessage.text}</p>
+                <p className="text-muted-foreground text-xs font-medium">
+                  {stats.firstMessage.author}
+                </p>
+                <p className="mt-1 line-clamp-4 text-sm leading-relaxed sm:text-[15px]">
+                  {stats.firstMessage.text}
+                </p>
               </button>
             </CardBody>
           </Card>
@@ -202,7 +297,10 @@ export default function OverviewSection() {
                 </p>
                 <p className="text-muted-foreground mt-1 text-[13px] sm:text-sm">
                   {formatDateTime(stats.conversations.longest.start)} · lasted{" "}
-                  {formatDuration(stats.conversations.longest.end - stats.conversations.longest.start)}
+                  {formatDuration(
+                    stats.conversations.longest.end -
+                      stats.conversations.longest.start,
+                  )}
                 </p>
               </div>
             ) : (
@@ -215,12 +313,28 @@ export default function OverviewSection() {
   );
 }
 
-function Tile({ label, value, sub, children }: { label: string; value: string; sub?: string; children?: React.ReactNode }) {
+function Tile({
+  label,
+  value,
+  sub,
+  children,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+  children?: React.ReactNode;
+}) {
   return (
     <div className="bg-card px-4 py-3.5 sm:px-5 sm:py-4">
       <p className="text-muted-foreground text-xs">{label}</p>
-      <p className="tabular mt-1 text-xl font-medium tracking-tight sm:text-2xl">{value}</p>
-      {sub ? <p className="text-muted-foreground mt-0.5 truncate text-[11px] sm:text-xs">{sub}</p> : null}
+      <p className="tabular mt-1 text-xl font-medium tracking-tight sm:text-2xl">
+        {value}
+      </p>
+      {sub ? (
+        <p className="text-muted-foreground mt-0.5 truncate text-[11px] sm:text-xs">
+          {sub}
+        </p>
+      ) : null}
       {children}
     </div>
   );
@@ -245,11 +359,20 @@ function Highlight({
         {icon}
         <span className="truncate">{label}</span>
       </div>
-      <p className="tabular mt-2.5 text-lg font-medium tracking-tight sm:text-xl">{value}</p>
-      <p className="text-muted-foreground mt-0.5 line-clamp-2 text-xs leading-snug">{sub}</p>
+      <p className="tabular mt-2.5 text-lg font-medium tracking-tight sm:text-xl">
+        {value}
+      </p>
+      <p className="text-muted-foreground mt-0.5 line-clamp-2 text-xs leading-snug">
+        {sub}
+      </p>
       {action ? (
         <div className="mt-auto pt-3.5">
-          <Button variant="secondary" size="sm" onClick={action.onClick} className="h-8 px-2.5 text-xs">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={action.onClick}
+            className="h-8 px-2.5 text-xs"
+          >
             {action.icon}
             {action.label}
           </Button>

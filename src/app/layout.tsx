@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { inter, jetbrainsMono, plusJakarta } from "@/lib/fonts";
+import { inter, jetbrainsMono, editorial } from "@/lib/fonts";
 
 const basePath = process.env.NODE_ENV === "production" ? "/chat-stats" : "";
 const isProduction = process.env.NODE_ENV === "production";
@@ -28,33 +28,43 @@ export const metadata: Metadata = {
   description:
     "Private, on-device analytics for WhatsApp and Telegram chats: awards, heatmaps, reply speed, who-talks-to-whom, word trends and a shareable Wrapped story.",
   applicationName: "Chat Stats",
-  icons: { icon: `${basePath}/favicon.ico` },
+  icons: { icon: `${basePath}/icon.svg` },
   manifest: `${basePath}/manifest.webmanifest`,
   openGraph: {
     title: "Chat Stats — your group chat, decoded",
-    description: "Private, on-device analytics for WhatsApp and Telegram chats.",
+    description:
+      "Private, on-device analytics for WhatsApp and Telegram chats.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f8f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0f12" },
+    { media: "(prefers-color-scheme: light)", color: "#faf8f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#141525" },
   ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {isProduction ? <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} /> : null}
+        {isProduction ? (
+          <meta
+            httpEquiv="Content-Security-Policy"
+            content={CONTENT_SECURITY_POLICY}
+          />
+        ) : null}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} ${plusJakarta.variable}`}>
+      <body
+        className={`${inter.variable} ${jetbrainsMono.variable} ${editorial.variable}`}
+      >
         {children}
       </body>
     </html>

@@ -1,20 +1,16 @@
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-
-export const inter = Inter({
+import localFont from "next/font/local";
+export const inter = localFont({
+  src: "./type/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
   variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
 });
-
-export const jetbrainsMono = JetBrains_Mono({
+export const jetbrainsMono = localFont({
+  src: "./type/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
 });
-
-export const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
-  display: "swap",
+export const editorial = localFont({
+  src: "./type/instrument-serif-latin-400-italic.woff2",
+  style: "italic",
+  variable: "--editorial",
 });

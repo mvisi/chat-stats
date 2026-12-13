@@ -1,10 +1,24 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Download, Loader2, Pause, Play, Share2, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Loader2,
+  Pause,
+  Play,
+  Share2,
+  X,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { describePeakHour } from "@/lib/analysis/awards";
 import type { ChatStats } from "@/lib/analysis/types";
-import { canShareFiles, downloadNodeAsPng, shareNodeAsPng, slugify } from "@/lib/export";
+import {
+  canShareFiles,
+  downloadNodeAsPng,
+  shareNodeAsPng,
+  slugify,
+} from "@/lib/export";
 import {
   formatCompact,
   formatDate,
@@ -16,6 +30,7 @@ import {
   weekdayName,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { Chorus } from "../Chorus";
 import Logo from "../Logo";
 import { Avatar } from "../ui/people";
 
@@ -34,16 +49,16 @@ interface SlideTheme {
 /** Flat editorial poster palettes — zero gradients. */
 const THEMES: Record<string, SlideTheme> = {
   charcoal: {
-    bg: "#0c0f12",
+    bg: "#1a1930",
     ink: "#f1f5f9",
     muted: "rgba(241, 245, 249, 0.64)",
     surface: "rgba(241, 245, 249, 0.08)",
     border: "rgba(241, 245, 249, 0.14)",
-    accent: "#2cc894",
+    accent: "#ffd452",
     track: "rgba(241, 245, 249, 0.22)",
   },
   terracotta: {
-    bg: "#0e7c5b",
+    bg: "#404fea",
     ink: "#ffffff",
     muted: "rgba(255, 255, 255, 0.78)",
     surface: "rgba(255, 255, 255, 0.12)",
@@ -52,21 +67,21 @@ const THEMES: Record<string, SlideTheme> = {
     track: "rgba(255, 255, 255, 0.28)",
   },
   ivory: {
-    bg: "#f4f6f8",
+    bg: "#fff1bf",
     ink: "#0f1419",
     muted: "rgba(15, 20, 25, 0.6)",
     surface: "rgba(15, 20, 25, 0.05)",
     border: "rgba(15, 20, 25, 0.12)",
-    accent: "#0e7c5b",
+    accent: "#404fea",
     track: "rgba(15, 20, 25, 0.18)",
   },
   forest: {
-    bg: "#102e2c",
+    bg: "#521f48",
     ink: "#ecfdf5",
     muted: "rgba(236, 253, 245, 0.7)",
     surface: "rgba(236, 253, 245, 0.09)",
     border: "rgba(236, 253, 245, 0.16)",
-    accent: "#4adeb2",
+    accent: "#ffa4c8",
     track: "rgba(236, 253, 245, 0.24)",
   },
   slate: {
@@ -105,11 +120,16 @@ interface Slide {
 }
 
 function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 function useCountUp(target: number, active: boolean, duration = 1200) {
-  const [value, setValue] = useState(() => (active && !prefersReducedMotion() ? 0 : target));
+  const [value, setValue] = useState(() =>
+    active && !prefersReducedMotion() ? 0 : target,
+  );
   useEffect(() => {
     if (!active || prefersReducedMotion()) return;
     let frame = 0;
@@ -125,22 +145,52 @@ function useCountUp(target: number, active: boolean, duration = 1200) {
   return value;
 }
 
-function CountUp({ value, active, className }: { value: number; active: boolean; className?: string }) {
+function CountUp({
+  value,
+  active,
+  className,
+}: {
+  value: number;
+  active: boolean;
+  className?: string;
+}) {
   const current = useCountUp(value, active);
-  return <span className={cn("tabular", className)}>{formatInteger(current)}</span>;
+  return (
+    <span className={cn("tabular", className)}>{formatInteger(current)}</span>
+  );
 }
 
-function Kicker({ children, color }: { children: React.ReactNode; color: string }) {
+function Kicker({
+  children,
+  color,
+}: {
+  children: React.ReactNode;
+  color: string;
+}) {
   return (
-    <p className="font-mono text-[11px] font-medium tracking-[0.16em] uppercase" style={{ color }}>
+    <p
+      className="font-mono text-[11px] font-medium tracking-[0.16em] uppercase"
+      style={{ color }}
+    >
       {children}
     </p>
   );
 }
 
-function Stagger({ children, delay = 0, active }: { children: React.ReactNode; delay?: number; active: boolean }) {
+function Stagger({
+  children,
+  delay = 0,
+  active,
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  active: boolean;
+}) {
   return (
-    <div className={cn(active && "animate-rise")} style={{ animationDelay: `${delay}ms` }}>
+    <div
+      className={cn(active && "animate-rise")}
+      style={{ animationDelay: `${delay}ms` }}
+    >
       {children}
     </div>
   );
@@ -164,18 +214,25 @@ function buildSlides(stats: ChatStats): Slide[] {
           <Kicker color={theme.accent}>Chat Wrapped</Kicker>
         </Stagger>
         <div>
+          <div className="mx-auto mb-5 w-[min(68%,28dvh)]">
+            <Chorus compact />
+          </div>
           <Stagger active={active} delay={100}>
             <h2 className="font-display text-[clamp(2.25rem,9vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-balance break-words">
               {stats.title}
             </h2>
           </Stagger>
           <Stagger active={active} delay={220}>
-            <div className="mt-5 border-t pt-4" style={{ borderColor: theme.border }}>
+            <div
+              className="mt-5 border-t pt-4"
+              style={{ borderColor: theme.border }}
+            >
               <p className="text-base" style={{ color: theme.ink }}>
                 {formatDate(first)} — {formatDate(last)}
               </p>
               <p className="mt-1 text-sm" style={{ color: theme.muted }}>
-                {persons.length} {persons.length === 1 ? "person" : "people"} · {formatInteger(totals.activeDays)} active days
+                {persons.length} {persons.length === 1 ? "person" : "people"} ·{" "}
+                {formatInteger(totals.activeDays)} active days
               </p>
             </div>
           </Stagger>
@@ -202,17 +259,32 @@ function buildSlides(stats: ChatStats): Slide[] {
         />
         <p className="mt-1.5 text-xl font-medium">messages</p>
         <Stagger active={active} delay={550}>
-          <div className="mt-8 space-y-2.5 border-t pt-5 text-base" style={{ borderColor: theme.border, color: theme.muted }}>
+          <div
+            className="mt-8 space-y-2.5 border-t pt-5 text-base"
+            style={{ borderColor: theme.border, color: theme.muted }}
+          >
             <p>
-              <strong style={{ color: theme.ink }}>{formatDecimal(perDay)}</strong> a day, every day.
+              <strong style={{ color: theme.ink }}>
+                {formatDecimal(perDay)}
+              </strong>{" "}
+              a day, every day.
             </p>
             <p>
-              <strong style={{ color: theme.ink }}>{formatCompact(totals.words)}</strong> words —{" "}
-              {totals.words >= 45_000 ? `${formatDecimal(totals.words / 90_000)} novels` : "a short story"} worth.
+              <strong style={{ color: theme.ink }}>
+                {formatCompact(totals.words)}
+              </strong>{" "}
+              words —{" "}
+              {totals.words >= 45_000
+                ? `${formatDecimal(totals.words / 90_000)} novels`
+                : "a short story"}{" "}
+              worth.
             </p>
             {totals.media > 0 ? (
               <p>
-                <strong style={{ color: theme.ink }}>{formatCompact(totals.media)}</strong> photos, videos &amp; voice notes.
+                <strong style={{ color: theme.ink }}>
+                  {formatCompact(totals.media)}
+                </strong>{" "}
+                photos, videos &amp; voice notes.
               </p>
             ) : null}
           </div>
@@ -234,7 +306,9 @@ function buildSlides(stats: ChatStats): Slide[] {
               <div className="mt-6 flex items-center gap-3.5">
                 <Avatar name={top.name} size="lg" className="ring-white/30" />
                 <div className="min-w-0">
-                  <p className="font-display truncate text-2xl leading-tight font-semibold tracking-[-0.025em]">{top.name}</p>
+                  <p className="font-display truncate text-2xl leading-tight font-semibold tracking-[-0.025em]">
+                    {top.name}
+                  </p>
                   <p className="text-sm" style={{ color: theme.muted }}>
                     {formatPercent(top.share)} of all messages
                   </p>
@@ -246,14 +320,24 @@ function buildSlides(stats: ChatStats): Slide[] {
             <div className="flex h-48 items-end gap-2.5 sm:h-52">
               {[podium[1], podium[0], podium[2]].map((person, index) =>
                 person ? (
-                  <div key={person.name} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+                  <div
+                    key={person.name}
+                    className="flex h-full flex-1 flex-col items-center justify-end gap-1.5"
+                  >
                     <Avatar name={person.name} size="sm" />
-                    <p className="w-full truncate text-center text-xs" style={{ color: theme.muted }}>
+                    <p
+                      className="w-full truncate text-center text-xs"
+                      style={{ color: theme.muted }}
+                    >
                       {person.name.split(" ")[0]}
                     </p>
                     <div
                       className="flex w-full items-start justify-center rounded-t-xl border-x border-t pt-2 font-mono text-base font-medium"
-                      style={{ height: `${[52, 74, 38][index]}%`, background: theme.surface, borderColor: theme.border }}
+                      style={{
+                        height: `${[52, 74, 38][index]}%`,
+                        background: theme.surface,
+                        borderColor: theme.border,
+                      }}
                     >
                       {[2, 1, 3][index]}
                     </div>
@@ -281,17 +365,29 @@ function buildSlides(stats: ChatStats): Slide[] {
             <p className="font-display mt-4 text-[clamp(2.25rem,10vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.03em]">
               {weekdayName(new Date(peak.ts).getDay())},
             </p>
-            <p className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.03em]" style={{ color: theme.accent }}>
+            <p
+              className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.03em]"
+              style={{ color: theme.accent }}
+            >
               {formatDate(peak.ts)}
             </p>
           </Stagger>
           <Stagger active={active} delay={380}>
-            <div className="mt-8 border-t pt-5" style={{ borderColor: theme.border }}>
+            <div
+              className="mt-8 border-t pt-5"
+              style={{ borderColor: theme.border }}
+            >
               <p className="text-2xl">
-                <CountUp value={peak.count} active={active} className="font-semibold" /> messages
+                <CountUp
+                  value={peak.count}
+                  active={active}
+                  className="font-semibold"
+                />{" "}
+                messages
               </p>
               <p className="mt-1.5 text-base" style={{ color: theme.muted }}>
-                {formatDecimal(peak.count / Math.max(1, avgActiveDay))}× an average day.
+                {formatDecimal(peak.count / Math.max(1, avgActiveDay))}× an
+                average day.
               </p>
             </div>
           </Stagger>
@@ -310,7 +406,9 @@ function buildSlides(stats: ChatStats): Slide[] {
         <div>
           <Kicker color={theme.accent}>Peak activity</Kicker>
           <Stagger active={active} delay={120}>
-            <p className="font-display mt-3 text-[clamp(3rem,13vw,4.75rem)] leading-none font-bold tracking-[-0.04em]">{formatHour(peakHour)}</p>
+            <p className="font-display mt-3 text-[clamp(3rem,13vw,4.75rem)] leading-none font-bold tracking-[-0.04em]">
+              {formatHour(peakHour)}
+            </p>
             <p className="mt-2 text-sm" style={{ color: theme.muted }}>
               {describePeakHour(peakHour)} is prime time.
             </p>
@@ -329,13 +427,19 @@ function buildSlides(stats: ChatStats): Slide[] {
               />
             ))}
           </div>
-          <div className="mt-1.5 flex justify-between font-mono text-[10px]" style={{ color: theme.muted }}>
+          <div
+            className="mt-1.5 flex justify-between font-mono text-[10px]"
+            style={{ color: theme.muted }}
+          >
             <span>12am</span>
             <span>12pm</span>
             <span>11pm</span>
           </div>
           {nightOwl ? (
-            <div className="mt-5 rounded-xl border p-3.5 text-sm" style={{ background: theme.surface, borderColor: theme.border }}>
+            <div
+              className="mt-5 rounded-xl border p-3.5 text-sm"
+              style={{ background: theme.surface, borderColor: theme.border }}
+            >
               <p className="font-medium">🦉 Night owl · {nightOwl.winner}</p>
               <p className="mt-0.5 text-xs" style={{ color: theme.muted }}>
                 {nightOwl.detail}
@@ -356,7 +460,9 @@ function buildSlides(stats: ChatStats): Slide[] {
         <div className="flex h-full flex-col justify-center text-center">
           <Kicker color={theme.accent}>Emoji of choice</Kicker>
           <Stagger active={active} delay={120}>
-            <p className="mt-5 text-[clamp(5rem,22vw,7.5rem)] leading-none">{favorite.emoji}</p>
+            <p className="mt-5 text-[clamp(5rem,22vw,7.5rem)] leading-none">
+              {favorite.emoji}
+            </p>
             <p className="mt-4 text-lg">
               used <strong>{formatInteger(favorite.count)}</strong> times
             </p>
@@ -366,7 +472,10 @@ function buildSlides(stats: ChatStats): Slide[] {
               {rest.slice(0, 4).map((emoji) => (
                 <span key={emoji.emoji} className="flex flex-col items-center">
                   <span className="text-3xl sm:text-4xl">{emoji.emoji}</span>
-                  <span className="tabular mt-1 text-xs" style={{ color: theme.muted }}>
+                  <span
+                    className="tabular mt-1 text-xs"
+                    style={{ color: theme.muted }}
+                  >
                     {formatCompact(emoji.count)}
                   </span>
                 </span>
@@ -389,19 +498,30 @@ function buildSlides(stats: ChatStats): Slide[] {
             {stats.topWords.slice(0, 7).map((word, index) => (
               <li
                 key={word.word}
-                className={cn("flex items-baseline gap-3", active && "animate-rise")}
+                className={cn(
+                  "flex items-baseline gap-3",
+                  active && "animate-rise",
+                )}
                 style={{ animationDelay: `${120 + index * 75}ms` }}
               >
-                <span className="tabular w-5 font-mono text-xs" style={{ color: theme.muted }}>
+                <span
+                  className="tabular w-5 font-mono text-xs"
+                  style={{ color: theme.muted }}
+                >
                   0{index + 1}
                 </span>
                 <span
                   className="font-display min-w-0 flex-1 truncate font-semibold tracking-[-0.02em]"
-                  style={{ fontSize: `clamp(1.2rem, ${2.1 - index * 0.16}rem, ${2.15 - index * 0.16}rem)` }}
+                  style={{
+                    fontSize: `clamp(1.2rem, ${2.1 - index * 0.16}rem, ${2.15 - index * 0.16}rem)`,
+                  }}
                 >
                   {word.word}
                 </span>
-                <span className="tabular font-mono text-xs" style={{ color: theme.muted }}>
+                <span
+                  className="tabular font-mono text-xs"
+                  style={{ color: theme.muted }}
+                >
                   {formatCompact(word.count)}
                 </span>
               </li>
@@ -431,7 +551,12 @@ function buildSlides(stats: ChatStats): Slide[] {
           </Stagger>
           <Stagger active={active} delay={360}>
             <p className="mt-3 text-lg" style={{ color: theme.muted }}>
-              <CountUp value={duo.count} active={active} className="font-medium text-current" /> replies exchanged
+              <CountUp
+                value={duo.count}
+                active={active}
+                className="font-medium text-current"
+              />{" "}
+              replies exchanged
             </p>
           </Stagger>
         </div>
@@ -456,7 +581,11 @@ function buildSlides(stats: ChatStats): Slide[] {
     .filter((award): award is NonNullable<typeof award> => Boolean(award));
   const featured: typeof candidates = [];
   for (const award of candidates) {
-    if (featured.length < 4 && !featured.some((entry) => entry.winner === award.winner)) featured.push(award);
+    if (
+      featured.length < 4 &&
+      !featured.some((entry) => entry.winner === award.winner)
+    )
+      featured.push(award);
   }
   for (const award of candidates) {
     if (featured.length < 4 && !featured.includes(award)) featured.push(award);
@@ -472,7 +601,10 @@ function buildSlides(stats: ChatStats): Slide[] {
             {featured.map((award, index) => (
               <div
                 key={award.id}
-                className={cn("flex items-center gap-3.5 rounded-xl border p-3.5", active && "animate-rise")}
+                className={cn(
+                  "flex items-center gap-3.5 rounded-xl border p-3.5",
+                  active && "animate-rise",
+                )}
                 style={{
                   animationDelay: `${120 + index * 120}ms`,
                   background: theme.surface,
@@ -481,11 +613,19 @@ function buildSlides(stats: ChatStats): Slide[] {
               >
                 <span className="shrink-0 text-3xl">{award.emoji}</span>
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] tracking-[0.12em] uppercase" style={{ color: theme.muted }}>
+                  <p
+                    className="font-mono text-[10px] tracking-[0.12em] uppercase"
+                    style={{ color: theme.muted }}
+                  >
                     {award.title}
                   </p>
-                  <p className="truncate text-base font-medium">{award.winner}</p>
-                  <p className="truncate text-xs" style={{ color: theme.muted }}>
+                  <p className="truncate text-base font-medium">
+                    {award.winner}
+                  </p>
+                  <p
+                    className="truncate text-xs"
+                    style={{ color: theme.muted }}
+                  >
                     {award.detail}
                   </p>
                 </div>
@@ -510,12 +650,16 @@ function buildSlides(stats: ChatStats): Slide[] {
               {formatDuration(silence.ms)}
             </p>
             <p className="mt-3 text-base" style={{ color: theme.muted }}>
-              of quiet, from {formatDate(silence.from)} to {formatDate(silence.to)}.
+              of quiet, from {formatDate(silence.from)} to{" "}
+              {formatDate(silence.to)}.
             </p>
           </Stagger>
           {silence.brokenBy ? (
             <Stagger active={active} delay={400}>
-              <p className="mt-8 border-t pt-4 text-lg" style={{ borderColor: theme.border }}>
+              <p
+                className="mt-8 border-t pt-4 text-lg"
+                style={{ borderColor: theme.border }}
+              >
                 Broken by <strong>{silence.brokenBy}</strong>.
               </p>
             </Stagger>
@@ -532,7 +676,10 @@ function buildSlides(stats: ChatStats): Slide[] {
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-2">
           <Kicker color={theme.accent}>Wrapped</Kicker>
-          <span className="font-mono text-[11px]" style={{ color: theme.muted }}>
+          <span
+            className="font-mono text-[11px]"
+            style={{ color: theme.muted }}
+          >
             {formatDate(first)} – {formatDate(last)}
           </span>
         </div>
@@ -551,10 +698,15 @@ function buildSlides(stats: ChatStats): Slide[] {
               className="rounded-xl border p-3"
               style={{ background: theme.surface, borderColor: theme.border }}
             >
-              <p className="font-mono text-[10px] tracking-[0.1em] uppercase" style={{ color: theme.muted }}>
+              <p
+                className="font-mono text-[10px] tracking-[0.1em] uppercase"
+                style={{ color: theme.muted }}
+              >
                 {label}
               </p>
-              <p className="tabular mt-0.5 text-xl font-medium tracking-tight">{value}</p>
+              <p className="tabular mt-0.5 text-xl font-medium tracking-tight">
+                {value}
+              </p>
             </div>
           ))}
         </div>
@@ -565,12 +717,17 @@ function buildSlides(stats: ChatStats): Slide[] {
           >
             <Avatar name={top.name} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-[10px] tracking-[0.1em] uppercase" style={{ color: theme.muted }}>
+              <p
+                className="font-mono text-[10px] tracking-[0.1em] uppercase"
+                style={{ color: theme.muted }}
+              >
                 Main character
               </p>
               <p className="truncate text-sm font-medium">{top.name}</p>
             </div>
-            {stats.topEmojis[0] ? <span className="text-3xl">{stats.topEmojis[0].emoji}</span> : null}
+            {stats.topEmojis[0] ? (
+              <span className="text-3xl">{stats.topEmojis[0].emoji}</span>
+            ) : null}
           </div>
         ) : null}
         <ul className="mt-3 space-y-1 text-xs sm:text-sm">
@@ -599,15 +756,31 @@ function buildSlides(stats: ChatStats): Slide[] {
   return slides;
 }
 
-export default function Wrapped({ onClose, stats }: { onClose: () => void; stats: ChatStats }) {
+export default function Wrapped({
+  onClose,
+  stats,
+}: {
+  onClose: () => void;
+  stats: ChatStats;
+}) {
   const slides = useMemo(() => buildSlides(stats), [stats]);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const startX = useRef(0);
+  const wasPaused = useRef(false);
   const [busy, setBusy] = useState(false);
   const [canShare] = useState(canShareFiles);
   const cardRef = useRef<HTMLDivElement>(null);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const held = useRef(false);
+  useEffect(
+    () => () => {
+      if (holdTimer.current) clearTimeout(holdTimer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -617,8 +790,14 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
     };
   }, []);
 
-  const next = useCallback(() => setIndex((value) => Math.min(slides.length - 1, value + 1)), [slides.length]);
-  const previous = useCallback(() => setIndex((value) => Math.max(0, value - 1)), []);
+  const next = useCallback(
+    () => setIndex((value) => Math.min(slides.length - 1, value + 1)),
+    [slides.length],
+  );
+  const previous = useCallback(
+    () => setIndex((value) => Math.max(0, value - 1)),
+    [],
+  );
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -643,10 +822,16 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
     setBusy(true);
     setPaused(true);
     try {
-      if (mode === "share") await shareNodeAsPng(cardRef.current, filename, `${stats.title} — Wrapped`);
+      if (mode === "share")
+        await shareNodeAsPng(
+          cardRef.current,
+          filename,
+          `${stats.title} — Wrapped`,
+        );
       else await downloadNodeAsPng(cardRef.current, filename);
     } catch (error) {
-      if (!(error instanceof DOMException && error.name === "AbortError")) console.error(error);
+      if (!(error instanceof DOMException && error.name === "AbortError"))
+        console.error(error);
     } finally {
       setBusy(false);
     }
@@ -689,7 +874,7 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
               >
                 <span
                   key={position === index ? `active-${index}` : entry.id}
-                  className="block h-full"
+                  className="story-progress block h-full"
                   style={
                     position < index
                       ? { width: "100%", backgroundColor: slide.theme.ink }
@@ -698,7 +883,9 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
                             width: "100%",
                             backgroundColor: slide.theme.ink,
                             transformOrigin: "left",
-                            animation: last ? undefined : `wrapped-progress ${SLIDE_MS}ms linear forwards`,
+                            animation: last
+                              ? undefined
+                              : `wrapped-progress ${SLIDE_MS}ms linear forwards`,
                             animationPlayState: paused ? "paused" : "running",
                             transform: last ? "none" : undefined,
                           }
@@ -711,8 +898,14 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
           </div>
 
           {/* Non-overlapping top controls */}
-          <div data-no-capture className="flex items-center justify-between px-4 pt-3 pb-1">
-            <span className="font-mono text-[11px]" style={{ color: slide.theme.muted }}>
+          <div
+            data-no-capture
+            className="flex items-center justify-between px-4 pt-3 pb-1"
+          >
+            <span
+              className="font-mono text-[11px]"
+              style={{ color: slide.theme.muted }}
+            >
               {index + 1} / {slides.length}
             </span>
             <div className="flex items-center gap-1">
@@ -721,16 +914,26 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
                 onClick={() => setPaused((value) => !value)}
                 aria-label={paused ? "Play" : "Pause"}
                 className="inline-flex size-9 items-center justify-center rounded-lg transition-opacity hover:opacity-80"
-                style={{ backgroundColor: slide.theme.surface, color: slide.theme.ink }}
+                style={{
+                  backgroundColor: slide.theme.surface,
+                  color: slide.theme.ink,
+                }}
               >
-                {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
+                {paused ? (
+                  <Play className="size-4" />
+                ) : (
+                  <Pause className="size-4" />
+                )}
               </button>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close Wrapped"
                 className="inline-flex size-9 items-center justify-center rounded-lg transition-opacity hover:opacity-80"
-                style={{ backgroundColor: slide.theme.surface, color: slide.theme.ink }}
+                style={{
+                  backgroundColor: slide.theme.surface,
+                  color: slide.theme.ink,
+                }}
               >
                 <X className="size-4" />
               </button>
@@ -740,8 +943,15 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
           {/* Interactive slide canvas */}
           <div
             key={slide.id}
-            className="min-h-0 flex-1 px-6 pt-4 pb-6 sm:px-7 sm:pb-7"
-            onPointerDown={() => {
+            className="min-h-0 flex-1 touch-pan-y overflow-auto px-6 pt-4 pb-6 sm:px-7 sm:pb-7"
+            onPointerCancel={() => {
+              if (holdTimer.current) clearTimeout(holdTimer.current);
+              if (held.current) setPaused(wasPaused.current);
+            }}
+            onPointerDown={(event) => {
+              startX.current = event.clientX;
+              wasPaused.current = paused;
+              event.currentTarget.setPointerCapture(event.pointerId);
               held.current = false;
               holdTimer.current = setTimeout(() => {
                 held.current = true;
@@ -750,10 +960,14 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
             }}
             onPointerUp={(event) => {
               if (holdTimer.current) clearTimeout(holdTimer.current);
-              if (held.current) {
-                setPaused(false);
+              if (held.current) setPaused(wasPaused.current);
+              const delta = event.clientX - startX.current;
+              if (Math.abs(delta) > 38) {
+                if (delta < 0) next();
+                else previous();
                 return;
               }
+              if (held.current) return;
               const rect = event.currentTarget.getBoundingClientRect();
               if (event.clientX - rect.left < rect.width * 0.32) previous();
               else next();
@@ -775,7 +989,10 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
                 disabled={index === 0}
                 aria-label="Previous slide"
                 className="inline-flex size-10 items-center justify-center rounded-lg disabled:opacity-30"
-                style={{ backgroundColor: slide.theme.surface, color: slide.theme.ink }}
+                style={{
+                  backgroundColor: slide.theme.surface,
+                  color: slide.theme.ink,
+                }}
               >
                 <ChevronLeft className="size-4" />
               </button>
@@ -785,7 +1002,10 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
                 disabled={last}
                 aria-label="Next slide"
                 className="inline-flex size-10 items-center justify-center rounded-lg disabled:opacity-30"
-                style={{ backgroundColor: slide.theme.surface, color: slide.theme.ink }}
+                style={{
+                  backgroundColor: slide.theme.surface,
+                  color: slide.theme.ink,
+                }}
               >
                 <ChevronRight className="size-4" />
               </button>
@@ -796,9 +1016,16 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
                 onClick={() => capture("download")}
                 disabled={busy}
                 className="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium disabled:opacity-60"
-                style={{ backgroundColor: slide.theme.ink, color: slide.theme.bg }}
+                style={{
+                  backgroundColor: slide.theme.ink,
+                  color: slide.theme.bg,
+                }}
               >
-                {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
+                {busy ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <Download className="size-4" />
+                )}
                 Save
               </button>
               {canShare ? (
@@ -807,7 +1034,10 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
                   onClick={() => capture("share")}
                   disabled={busy}
                   className="inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium disabled:opacity-60"
-                  style={{ backgroundColor: slide.theme.surface, color: slide.theme.ink }}
+                  style={{
+                    backgroundColor: slide.theme.surface,
+                    color: slide.theme.ink,
+                  }}
                 >
                   <Share2 className="size-4" />
                   Share
@@ -836,7 +1066,11 @@ export default function Wrapped({ onClose, stats }: { onClose: () => void; stats
           disabled={busy}
           className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-medium text-[#0f1419] hover:opacity-90 disabled:opacity-60"
         >
-          {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
+          {busy ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <Download className="size-4" />
+          )}
           Save slide
         </button>
         {canShare ? (

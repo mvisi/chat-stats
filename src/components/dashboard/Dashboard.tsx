@@ -15,11 +15,23 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { useDropzone } from "react-dropzone";
 import type { AnalysisFilter, ChatStats } from "@/lib/analysis/types";
 import { exportCsv, exportJson } from "@/lib/export";
-import { formatDateRange, formatInteger, parseDayKey, pluralize } from "@/lib/format";
+import {
+  formatDateRange,
+  formatInteger,
+  parseDayKey,
+  pluralize,
+} from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { LoadSummary } from "@/workers/protocol";
 import Logo from "../Logo";
@@ -38,11 +50,21 @@ import SearchSection from "./sections/SearchSection";
 import Wrapped from "./Wrapped";
 
 const TABS = [
-  { id: "overview", label: "Overview", shortLabel: "Overview", icon: LayoutGrid },
+  {
+    id: "overview",
+    label: "Overview",
+    shortLabel: "Overview",
+    icon: LayoutGrid,
+  },
   { id: "activity", label: "Activity", shortLabel: "Activity", icon: Activity },
   { id: "people", label: "People", shortLabel: "People", icon: Users },
   { id: "language", label: "Words & emoji", shortLabel: "Words", icon: Smile },
-  { id: "interactions", label: "Interactions", shortLabel: "Network", icon: Network },
+  {
+    id: "interactions",
+    label: "Interactions",
+    shortLabel: "Network",
+    icon: Network,
+  },
   { id: "search", label: "Search", shortLabel: "Search", icon: Search },
 ] as const;
 
@@ -107,9 +129,14 @@ export default function Dashboard({
 
   const setTab = useCallback((next: TabId) => {
     setTabState(next);
-    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${next}`);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}#${next}`,
+    );
     const top = document.getElementById("dashboard-top");
-    if (top && window.scrollY > top.offsetTop) window.scrollTo({ top: top.offsetTop });
+    if (top && window.scrollY > top.offsetTop)
+      window.scrollTo({ top: top.offsetTop });
   }, []);
 
   const actions = useMemo<DashboardActions>(
@@ -130,7 +157,15 @@ export default function Dashboard({
         onFilterChange({
           ...filter,
           from: start.getTime(),
-          to: new Date(start.getFullYear(), start.getMonth(), start.getDate(), 23, 59, 59, 999).getTime(),
+          to: new Date(
+            start.getFullYear(),
+            start.getMonth(),
+            start.getDate(),
+            23,
+            59,
+            59,
+            999,
+          ).getTime(),
         });
       },
       searchFor: (query) => {
@@ -141,7 +176,12 @@ export default function Dashboard({
     [stats, selectedPerson, pendingSearch, setTab, onFilterChange, filter],
   );
 
-  const { getRootProps, getInputProps, isDragActive, open: openPicker } = useDropzone({
+  const {
+    getRootProps,
+    getInputProps,
+    isDragActive,
+    open: openPicker,
+  } = useDropzone({
     noClick: true,
     noKeyboard: true,
     multiple: false,
@@ -154,27 +194,44 @@ export default function Dashboard({
     onDropAccepted: (files) => files[0] && onOpenFile(files[0]),
   });
 
-  const sourceLabel = summary.source === "telegram" ? "Telegram" : summary.source === "demo" ? "Demo" : "WhatsApp";
+  const sourceLabel =
+    summary.source === "telegram"
+      ? "Telegram"
+      : summary.source === "demo"
+        ? "Demo"
+        : "WhatsApp";
   const range =
     stats.chatRange.first !== null && stats.chatRange.last !== null
       ? formatDateRange(stats.chatRange.first, stats.chatRange.last)
       : "";
 
   const exportItems = [
-    { icon: FileText, label: "Export stats as JSON", run: () => exportJson(stats) },
-    { icon: FileSpreadsheet, label: "Export people as CSV", run: () => exportCsv(stats) },
+    {
+      icon: FileText,
+      label: "Export stats as JSON",
+      run: () => exportJson(stats),
+    },
+    {
+      icon: FileSpreadsheet,
+      label: "Export people as CSV",
+      run: () => exportCsv(stats),
+    },
     { icon: Printer, label: "Print / save as PDF", run: () => window.print() },
   ];
 
   return (
     <DashboardContext.Provider value={actions}>
-      <div {...getRootProps({ className: "relative min-h-dvh" })}>
+      <div {...getRootProps({ className: "report relative min-h-dvh" })}>
         <input {...getInputProps()} aria-label="Open another chat export" />
         {isDragActive ? (
           <div className="bg-background/90 fixed inset-0 z-[60] flex items-center justify-center p-4 backdrop-blur-sm">
             <div className="border-primary bg-card rounded-2xl border border-dashed px-8 py-8 text-center">
-              <p className="text-base font-medium">Drop to analyse a different chat</p>
-              <p className="text-muted-foreground mt-1 text-sm">The current chat will be closed.</p>
+              <p className="text-base font-medium">
+                Drop to analyse a different chat
+              </p>
+              <p className="text-muted-foreground mt-1 text-sm">
+                The current chat will be closed.
+              </p>
             </div>
           </div>
         ) : null}
@@ -191,14 +248,19 @@ export default function Dashboard({
                 <Logo compact />
               </button>
               <div className="min-w-0">
-                <h1 className="truncate text-[15px] font-medium tracking-[-0.015em] sm:text-lg">{stats.title}</h1>
+                <h1 className="truncate text-[15px] font-medium tracking-[-0.015em] sm:text-lg">
+                  {stats.title}
+                </h1>
                 <p className="text-muted-foreground truncate text-xs">
                   <span>{sourceLabel}</span>
                   {" · "}
-                  <span>{pluralize(stats.allPeople.length, "person", "people")}</span>
+                  <span>
+                    {pluralize(stats.allPeople.length, "person", "people")}
+                  </span>
                   <span className="hidden sm:inline">
                     {" · "}
-                    {formatInteger(summary.messageCount)} entries{range ? ` · ${range}` : ""}
+                    {formatInteger(summary.messageCount)} entries
+                    {range ? ` · ${range}` : ""}
                   </span>
                 </p>
               </div>
@@ -247,6 +309,7 @@ export default function Dashboard({
                             className="hover:bg-secondary flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left"
                           >
                             <Icon className="text-muted-foreground size-4" />
+                            <Icon size={16} />
                             {label}
                           </button>
                         </li>
@@ -312,6 +375,7 @@ export default function Dashboard({
                             className="hover:bg-secondary flex h-11 w-full items-center gap-3 rounded-lg px-3 text-left"
                           >
                             <Icon className="text-muted-foreground size-4" />
+                            <Icon size={16} />
                             {label}
                           </button>
                         </li>
@@ -330,11 +394,14 @@ export default function Dashboard({
         </header>
 
         {/* Sticky navigation (desktop) + filter bar (all viewports) */}
-        <div id="dashboard-top" className="bg-background/95 no-print sticky top-0 z-30 border-b backdrop-blur-sm">
+        <div
+          id="dashboard-top"
+          className="bg-background/95 no-print sticky top-0 z-30 border-b backdrop-blur-sm"
+        >
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
             <nav aria-label="Sections" className="hidden md:block">
               <ul className="flex items-center gap-1">
-                {TABS.map(({ id, label }) => {
+                {TABS.map(({ id, label, icon: Icon }) => {
                   const active = tab === id;
                   return (
                     <li key={id}>
@@ -344,9 +411,12 @@ export default function Dashboard({
                         aria-current={active ? "page" : undefined}
                         className={cn(
                           "relative inline-flex h-12 items-center px-3 text-sm font-medium whitespace-nowrap transition-colors",
-                          active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                          active
+                            ? "text-foreground"
+                            : "text-muted-foreground hover:text-foreground",
                         )}
                       >
+                        <Icon size={16} />
                         {label}
                         {active ? (
                           <span className="bg-primary absolute inset-x-2.5 bottom-0 h-[2px] rounded-full" />
@@ -359,7 +429,12 @@ export default function Dashboard({
             </nav>
 
             <div className="w-full py-2 md:w-auto md:py-1.5">
-              <FilterBar stats={stats} filter={filter} onChange={onFilterChange} analyzing={analyzing} />
+              <FilterBar
+                stats={stats}
+                filter={filter}
+                onChange={onFilterChange}
+                analyzing={analyzing}
+              />
             </div>
           </div>
         </div>
@@ -372,14 +447,31 @@ export default function Dashboard({
         >
           {stats.totals.messages === 0 ? (
             <div className="bg-card rounded-xl border px-6 py-16 text-center">
-              <p className="text-base font-medium">No messages match these filters.</p>
-              <p className="text-muted-foreground mt-1 text-sm">Try a wider date range or include more people.</p>
-              <Button className="mt-5" variant="outline" onClick={() => onFilterChange({})}>
+              <p className="text-base font-medium">
+                No messages match these filters.
+              </p>
+              <p className="text-muted-foreground mt-1 text-sm">
+                Try a wider date range or include more people.
+              </p>
+              <Button
+                className="mt-5"
+                variant="outline"
+                onClick={() => onFilterChange({})}
+              >
                 Reset filters
               </Button>
             </div>
           ) : (
-            <div key={tab} className="animate-rise">
+            <div key={tab} className="chapter animate-rise" data-section={tab}>
+              {tab !== "overview" &&
+                TABS.filter((item) => item.id === tab).map(
+                  ({ label, icon: Icon }) => (
+                    <div className="chapter-heading" key={tab}>
+                      <Icon />
+                      <h2>{label}</h2>
+                    </div>
+                  ),
+                )}
               {tab === "overview" && <OverviewSection />}
               {tab === "activity" && <ActivitySection />}
               {tab === "people" && <PeopleSection />}
@@ -393,9 +485,16 @@ export default function Dashboard({
         {/* Mobile fixed bottom tab bar */}
         <nav
           aria-label="Sections"
-          className="no-print bg-card/95 fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur-sm pb-safe md:hidden"
+          className="no-print bg-card/95 pb-safe fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur-sm md:hidden"
         >
-          <ul className="grid grid-cols-6">
+          <ul
+            className="relative grid grid-cols-6"
+            style={
+              {
+                "--active": TABS.findIndex((item) => item.id === tab),
+              } as React.CSSProperties
+            }
+          >
             {TABS.map(({ id, shortLabel, icon: Icon }) => {
               const active = tab === id;
               return (
@@ -406,12 +505,21 @@ export default function Dashboard({
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "relative flex h-14 w-full flex-col items-center justify-center gap-1 transition-colors",
-                      active ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                      active
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    {active ? <span className="bg-primary absolute top-0 h-[2px] w-7 rounded-full" /> : null}
-                    <Icon className="size-[18px]" strokeWidth={active ? 2.1 : 1.75} />
-                    <span className="text-[10px] leading-none font-medium">{shortLabel}</span>
+                    {active ? (
+                      <span className="bg-primary absolute top-0 h-[2px] w-7 rounded-full" />
+                    ) : null}
+                    <Icon
+                      className="size-[18px]"
+                      strokeWidth={active ? 2.1 : 1.75}
+                    />
+                    <span className="text-[10px] leading-none font-medium">
+                      {shortLabel}
+                    </span>
                   </button>
                 </li>
               );
@@ -420,18 +528,37 @@ export default function Dashboard({
         </nav>
       </div>
 
-      {wrappedOpen ? <Wrapped onClose={() => setWrappedOpen(false)} stats={stats} /> : null}
-      {replayOpen && stats.burst ? <Replay onClose={() => setReplayOpen(false)} burst={stats.burst} /> : null}
-      <MessageContext index={contextIndex} onClose={() => setContextIndex(null)} />
+      {wrappedOpen ? (
+        <Wrapped onClose={() => setWrappedOpen(false)} stats={stats} />
+      ) : null}
+      {replayOpen && stats.burst ? (
+        <Replay onClose={() => setReplayOpen(false)} burst={stats.burst} />
+      ) : null}
+      <MessageContext
+        index={contextIndex}
+        onClose={() => setContextIndex(null)}
+      />
     </DashboardContext.Provider>
   );
 }
 
-export function SectionTitle({ title, description }: { title: string; description?: string }) {
+export function SectionTitle({
+  title,
+  description,
+}: {
+  title: string;
+  description?: string;
+}) {
   return (
     <div className="mt-8 mb-3.5 first:mt-0 sm:mt-10 sm:mb-4">
-      <h2 className="font-display text-xl font-semibold tracking-[-0.025em] sm:text-2xl">{title}</h2>
-      {description ? <p className="text-muted-foreground mt-0.5 text-[13px] sm:text-sm">{description}</p> : null}
+      <h2 className="font-display text-xl font-semibold tracking-[-0.025em] sm:text-2xl">
+        {title}
+      </h2>
+      {description ? (
+        <p className="text-muted-foreground mt-0.5 text-[13px] sm:text-sm">
+          {description}
+        </p>
+      ) : null}
     </div>
   );
 }
